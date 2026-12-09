@@ -1,4 +1,5 @@
 [![Lean build](https://github.com/ZhAkhZ/graffiti-conjectures-lean/actions/workflows/build.yml/badge.svg)](https://github.com/ZhAkhZ/graffiti-conjectures-lean/actions/workflows/build.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25021158.svg)](https://doi.org/10.5281/zenodo.25021158)
 
 # Graph-theory problems settled in Lean 4
 
@@ -147,6 +148,7 @@ This work was done with help from AI tools. All results are machine-checked in L
 * S. Bonvicini, T. Pisanski, A. Žitnik, *Hamilton cycles in bicirculants with non-coprime connection sets*, arXiv:2611.05531.
 * S. Bonvicini, T. Pisanski, A. Žitnik, *On the hamiltonicity problem of bicirculants: a reduction to cyclic Haar graphs*, arXiv:2604.21607.
 * google-deepmind/formal-conjectures. https://github.com/google-deepmind/formal-conjectures
+* Archived at Zenodo: https://doi.org/10.5281/zenodo.25021158
 
 ## License
 
