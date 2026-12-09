@@ -1,0 +1,352 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{plain}
+\newtheorem*{problem}{Problem 3.12 of [1]}
+
+\title{A connected cubic graph of order 34\\ with no Strong Wormald colouring}
+\author{Akhmedakzhan Zholdasbek\\[2pt]
+\small Nazarbayev Intellectual School of Science and Mathematics, Almaty, Kazakhstan}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Abreu, Goedgebeur, Labbate and Mazzuoccolo asked (Problem 3.12 of [1]) whether every cubic
+graph of order $2\pmod 4$ has a Strong Wormald colouring, and verified by computer that every
+such graph on at most 26 vertices has one. Read literally, the question has a negative answer
+already for the disconnected graph $3K_{3,3}$. We show that the connected version also has a
+negative answer: we construct a connected cubic graph $G_{34}$ of order 34 with no Strong
+Wormald colouring. The proof reduces the isomorphism condition to two counts that can be read
+off locally, and finishes with a finite case analysis over the blocks of $G_{34}$. The result
+is formalized in Lean~4 with Mathlib, using only the standard axioms, and confirmed by
+independent exhaustive searches.
+\end{abstract}
+
+\section{Introduction}
+
+A \emph{linear forest} is a graph whose components are paths; equivalently, an acyclic graph
+of maximum degree at most 2. Two linear forests are isomorphic if and only if they have the
+same multiset of path lengths (ignoring isolated vertices). Wormald's conjecture, stated as
+Conjecture~1.2 in [1], asserts that every cubic graph with an even number of edges admits a
+2-edge-colouring whose two colour classes are isomorphic linear forests.
+
+In [1], Abreu, Goedgebeur, Labbate and Mazzuoccolo study strengthened versions of this
+property. For cubic graphs of order $2\pmod4$ the number of edges is odd, so one edge is left
+uncoloured (Definition~\ref{def:sw} below, which is Definition~3.8 of [1]). They ask:
+
+\begin{problem}
+Does every cubic graph of order $2\pmod 4$ have a Strong Wormald colouring?
+\end{problem}
+
+By computer they checked that every cubic graph of order $2\pmod4$ with at most 26 vertices has
+one [1, Observation~4.7].
+
+Read literally, the answer is negative for a trivial reason: the disconnected graph $3K_{3,3}$
+has no Strong Wormald colouring (Proposition~\ref{prop:k33}). The natural question is therefore
+the connected one. Our main result answers it.
+
+\begin{theorem}\label{thm:main}
+There is a connected cubic graph $G_{34}$ of order 34 with no Strong Wormald colouring. In
+particular, the connected version of Problem~3.12 of [1] has a negative answer.
+\end{theorem}
+
+The graph $G_{34}$ consists of a central vertex joined by three bridges to three copies of an
+11-vertex block (Section~\ref{sec:graph}). The proof (Sections~\ref{sec:counts}--\ref{sec:proof})
+replaces the isomorphism condition by two locally checkable equalities, the numbers of 2-edge
+and of 3-edge paths in each colour, and then analyses each block separately. Two lemmas on
+single blocks are computer-assisted; Section~\ref{sec:verif} describes how they, and the
+theorem as a whole, were verified.
+
+\section{Definitions}
+
+All graphs are finite and simple. For a 2-edge-colouring with colours \emph{white} and
+\emph{black}, the white (black) degree of a vertex is the number of white (black) edges at it.
+
+\begin{definition}[{[1], Definition 3.8}]\label{def:sw}
+Let $G$ be a cubic graph of order $n\equiv2\pmod4$. A \emph{Strong Wormald colouring} of $G$
+consists of an edge $xy$, left uncoloured, and a colouring of every other edge white or black
+such that
+\begin{enumerate}[label=(\alph*)]
+\item the white subgraph and the black subgraph are linear forests;
+\item they are isomorphic;
+\item every path of either colour has at least 2 edges;
+\item the two edges at $x$ other than $xy$ are white, and the two edges at $y$ other than $xy$
+  are black.
+\end{enumerate}
+\end{definition}
+
+Let $n=4k+2$. In a Strong Wormald colouring every vertex $v\notin\{x,y\}$ has colour degrees
+$(2,1)$ or $(1,2)$, while $x$ has $(2,0)$ and $y$ has $(0,2)$. Each colour has
+$(6k+2)/2=3k+1$ edges and covers $n-1$ vertices, hence consists of exactly $k$ paths. For
+$n=34$ this gives 25 edges and 8 paths per colour.
+
+\begin{proposition}\label{prop:k33}
+The graph $3K_{3,3}$ (of order $18\equiv2\pmod4$) has no Strong Wormald colouring.
+\end{proposition}
+
+\begin{proof}
+We first show that in every 2-edge-colouring of $K_{3,3}$ whose colour classes are linear
+forests, some colour contains a path with one edge. Every vertex has at most two edges of each
+colour, so all six vertices meet both colours. A linear forest on six vertices with $e$ edges
+has $6-e$ paths, so each colour has at most 5 edges; as the total is 9, the colours have 5 and
+4 edges. The 4-edge colour has two paths, of lengths $1+3$ or $2+2$. In the second case the two
+2-edge paths are $t_1b_1t_2$ and $b_2t_3b_3$ (with $t_i$ in one part and $b_i$ in the other),
+and the four edges $t_1b_2,b_2t_2,t_2b_3,b_3t_1$ all lie in the other colour and form a
+4-cycle, a contradiction. So the 4-edge colour contains a 1-edge path.
+
+In $3K_{3,3}$ the uncoloured edge lies in one copy of $K_{3,3}$, so the other two copies are
+fully coloured and condition (c) fails in each of them.
+\end{proof}
+
+\section{The graph $G_{34}$}\label{sec:graph}
+
+\begin{definition}
+The block $Q$ has vertex set $\{0,1,\dots,10\}$ and the 16 edges
+\begin{center}
+\begin{tabular}{ll}
+04, 05, 13, 14, 15, 23, 24, 25 & ($K_{3,3}$ on $\{0,1,2\}\times\{3,4,5\}$ minus the edge 03),\\
+68, 69, 6\,10, 78, 79, 7\,10 & ($\{6,7\}$ joined to $\{8,9,10\}$),\\
+08, 3\,10 & (connecting edges).
+\end{tabular}
+\end{center}
+\end{definition}
+
+Every vertex of $Q$ has degree 3 except the \emph{root} 9, which has degree 2. The graph
+$G_{34}$ is obtained from three disjoint copies of $Q$ and a new vertex $c$, the \emph{centre},
+by joining $c$ to the root of each copy. The three edges at $c$ are called \emph{bridges}.
+
+The graph $G_{34}$ is cubic, connected, and has $1+3\cdot11=34$ vertices and $3\cdot16+3=51$
+edges; $34=4\cdot8+2$. Labelling local vertex $i$ of copy $j\in\{0,1,2\}$ as $i+1+11j$ and the
+centre as 0, its graph6 string is
+\begin{center}\small
+\texttt{a?Lr\_??O[B@K????????B??w?B\_???????AB\_??o??e?????}\\
+\texttt{???????????W???M???@o?????????????GM????E????H\_}
+\end{center}
+(the two lines are to be concatenated).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[v/.style={circle,draw,inner sep=1.2pt,minimum size=13pt,font=\small},
+  x=1cm,y=1cm]
+  \node[v] (2) at (0,2) {2}; \node[v] (1) at (1,2) {1}; \node[v] (0) at (2,2) {0};
+  \node[v] (5) at (0,0) {5}; \node[v] (4) at (1,0) {4}; \node[v] (3) at (2,0) {3};
+  \node[v] (8) at (3.4,2) {8}; \node[v] (10) at (3.4,0) {10};
+  \node[v] (6) at (4.6,1.6) {6}; \node[v] (7) at (4.6,0.4) {7};
+  \node[v,fill=orange!35] (9) at (5.8,1) {9};
+  \node[v] (c) at (7.3,1) {$c$};
+  \foreach \a/\b in {0/4,0/5,1/3,1/4,1/5,2/3,2/4,2/5,0/8,3/10,6/8,6/9,6/10,7/8,7/9,7/10}
+    \draw (\a)--(\b);
+  \draw[dotted,gray] (0)--(3);
+  \draw[dashed] (9)--(c);
+\end{tikzpicture}
+\caption{The block $Q$. The dotted pair $0,3$ is not an edge; the root 9 (shaded) is joined
+to the centre $c$ by a bridge (dashed).}
+\end{figure}
+
+\section{Local counts}\label{sec:counts}
+
+Fix a colour $C$ and a 2-edge-colouring in which every vertex has at most two edges of colour
+$C$. Write $d_C(v)$ for the $C$-degree of $v$.
+
+\begin{definition}
+A vertex $v$ is a \emph{$C$-middle vertex} if $d_C(v)=2$ and both $C$-neighbours $u,w$ of $v$
+satisfy $d_C(u)=d_C(w)=1$. It is a \emph{$C$-inner vertex} if $d_C(v)=2$ and $v$ has a
+$C$-neighbour $u$ with $d_C(u)=2$ such that the other $C$-neighbour of $v$ and the other
+$C$-neighbour of $u$ both have $C$-degree 1.
+\end{definition}
+
+\begin{lemma}\label{lem:counts}
+If every vertex has $C$-degree at most 2, then the number of $C$-middle vertices equals the
+number of components of the $C$-subgraph that are paths with exactly 2 edges, and the number of
+$C$-inner vertices is twice the number of components that are paths with exactly 3 edges.
+\end{lemma}
+
+\begin{proof}
+A 2-edge path component $uvw$ contains exactly one middle vertex, namely $v$. Conversely, if
+$v$ is a middle vertex with $C$-neighbours $u,w$, then $u$ and $w$ have no other $C$-edges, so
+the component of $v$ is the path $uvw$. Similarly, a 3-edge path component $avud$ contains
+exactly the two inner vertices $v,u$. Conversely, if $v$ is inner with $u$ as in the
+definition, let $a$ and $d$ be the other $C$-neighbours of $v$ and $u$. Then $a\ne d$, since
+otherwise this vertex would have $C$-degree 2; and $a,d$ have no further $C$-edges, so the
+component is the path $avud$. Vertices on cycles have two $C$-neighbours of $C$-degree 2 and
+are neither middle nor inner, so cycles do not contribute.
+\end{proof}
+
+Consequently every Strong Wormald colouring satisfies the following rules:
+\begin{enumerate}[label=\textbf{R\arabic*.},leftmargin=3em]
+\item every edge other than $xy$ has exactly one colour, and $xy$ has none;
+\item every vertex has at most two white and at most two black edges;
+\item the two other edges at $x$ are white and the two other edges at $y$ are black;
+\item no edge of colour $C$ has both ends of $C$-degree 1;
+\item the numbers of white and of black middle vertices are equal;
+\item the numbers of white and of black inner vertices are equal.
+\end{enumerate}
+Rules R1--R3 are part of Definition~\ref{def:sw} together with (a). Rule R4 is condition (c),
+since such an edge would be a 1-edge component. Rules R5 and R6 follow from
+Lemma~\ref{lem:counts} and condition (b). We show that no colouring of $G_{34}$ satisfies
+R1--R6; note that acyclicity is never used.
+
+For a set $U$ of vertices, its \emph{count tuple} is $(m_W,m_B,i_W,i_B)$, the numbers of white
+middle, black middle, white inner and black inner vertices in $U$. Its \emph{imbalance} is
+$(m_W-m_B,\ i_W-i_B)$. Imbalances are additive over disjoint sets, and R5 and R6 say that the
+total imbalance is $(0,0)$.
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+Suppose a colouring of $G_{34}$ satisfies R1--R6. Assign each bridge to the copy of $Q$ it
+meets; then each copy owns 17 edges and the uncoloured edge $xy$ is owned by exactly one copy,
+the \emph{special} copy $s$. The other two copies $a,b$ are \emph{plain}. All 17 edges owned
+by a plain copy are coloured, and none of its vertices is $x$ or $y$, so all its vertices have
+colour degrees $(2,1)$ or $(1,2)$.
+
+\begin{lemma}[plain copy; computer-assisted]\label{lem:plain}
+Let a plain copy have bridge colour $X$ and let $Y$ be the other colour. Then its root has
+exactly one edge of colour $X$, namely the bridge, and if $X$ is white the count tuple of its
+11 vertices is one of
+\[ (0,1,0,4),\qquad (2,0,2,0),\qquad (2,2,0,0), \]
+with colours exchanged if $X$ is black.
+\end{lemma}
+
+\begin{proof}
+Because the root has $X$-degree 1, it is neither an $X$-middle nor an $X$-inner vertex, and all
+its $Y$-edges and their ends lie inside the copy; so the count tuple depends only on the 17
+owned edges. Of the $2^{16}$ colourings of the internal edges (with the bridge coloured $X$),
+exactly 26 satisfy R2 at the 11 vertices of the copy and R4 on the internal edges. In all 26
+the root has $X$-degree 1, and they give the three tuples above, 16, 8 and 2 times
+respectively. This finite check is part of the Lean formalization (Section~\ref{sec:verif})
+and was repeated independently.
+\end{proof}
+
+\begin{lemma}[centre]\label{lem:centre}
+The two plain bridges have the same colour $X$, the special bridge is not coloured $X$, and the
+centre is an $X$-middle vertex and neither a $Y$-middle nor an inner vertex of either colour.
+Hence the centre has count tuple $(1,0,0,0)$ if $X$ is white and $(0,1,0,0)$ if $X$ is black.
+\end{lemma}
+
+\begin{proof}
+Let $r_a,r_b$ be the roots of the plain copies; by Lemma~\ref{lem:plain} each has degree 1 in
+the colour of its bridge. Suppose first that $c\notin\{x,y\}$, so all three bridges are
+coloured. If the plain bridges had different colours, say $cr_a$ white and $cr_b$ black, then
+whichever colour the special bridge has, one of $cr_a,cr_b$ would be the only edge of its
+colour at $c$, and its other end also has degree 1 in that colour, violating R4. So both plain
+bridges have the same colour $X$. The special bridge cannot also be $X$, by R2. Hence $c$ has
+exactly two $X$-edges, to $r_a$ and $r_b$, both of $X$-degree 1, so $c$ is an $X$-middle
+vertex; it has one $Y$-edge, so it is not a $Y$-middle or $Y$-inner vertex, and it is not
+$X$-inner since $r_a,r_b$ have $X$-degree 1. If $c=x$, then $xy$ is the special bridge and by
+R3 both plain bridges are white, and the same argument applies with $X$ white; the case $c=y$
+is symmetric with $X$ black.
+\end{proof}
+
+By symmetry between the colours (exchanging white and black and the roles of $x$ and $y$), we
+may assume that $X$ is white. The centre then has imbalance $(1,0)$, and each plain copy has
+imbalance $(-1,-4)$, $(2,2)$ or $(0,0)$.
+
+\begin{lemma}[special copy; computer-assisted]\label{lem:special}
+If $X$ is white, the count tuple of the special copy is one of the following 13 tuples, listed
+with their imbalances:
+\begin{center}
+\begin{tabular}{llllll}
+$(0,0,2,0)$ & $(0,2)$ & $(0,0,2,2)$ & $(0,0)$ & $(0,0,5,0)$ & $(0,5)$\\
+$(0,1,0,4)$ & $(-1,-4)$ & $(0,1,2,0)$ & $(-1,2)$ & $(0,2,0,0)$ & $(-2,0)$\\
+$(0,2,0,2)$ & $(-2,-2)$ & $(1,0,0,0)$ & $(1,0)$ & $(1,0,1,0)$ & $(1,1)$\\
+$(1,0,2,0)$ & $(1,2)$ & $(1,0,4,0)$ & $(1,4)$ & $(2,0,2,0)$ & $(2,2)$\\
+$(2,2,0,0)$ & $(0,0)$ & & & &
+\end{tabular}
+\end{center}
+\end{lemma}
+
+\begin{proof}
+There are 17 choices for $xy$ among the edges owned by the special copy and 2 orientations,
+giving 34 placements. For each placement, all colourings of the remaining owned edges
+satisfying R1--R4 were enumerated, using only the following information from
+Lemma~\ref{lem:centre} about the centre: it has white degree 2, its two other neighbours have
+white degree 1, and its black degree is either 0 or 1 according to the placement. The resulting
+count tuples of the 11 vertices of the special copy are exactly the 13 listed. (Using the full
+information of Lemma~\ref{lem:centre}, only $(0,1,0,4)$, $(0,2,0,0)$, $(2,0,2,0)$ and
+$(2,2,0,0)$ actually occur; the argument below does not need this.)
+\end{proof}
+
+\begin{proof}[Conclusion of the proof]
+The total imbalance is the sum of the imbalances of the centre, the two plain copies and the
+special copy, and must be $(0,0)$. The table lists, for each unordered pair of plain
+imbalances, the imbalance the special copy would need.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+plain $a$ & plain $b$ & centre $+\,a+b$ & required for $s$\\
+\midrule
+$(-1,-4)$ & $(-1,-4)$ & $(-1,-8)$ & $(1,8)$\\
+$(-1,-4)$ & $(2,2)$ & $(2,-2)$ & $(-2,2)$\\
+$(-1,-4)$ & $(0,0)$ & $(0,-4)$ & $(0,4)$\\
+$(2,2)$ & $(2,2)$ & $(5,4)$ & $(-5,-4)$\\
+$(2,2)$ & $(0,0)$ & $(3,2)$ & $(-3,-2)$\\
+$(0,0)$ & $(0,0)$ & $(1,0)$ & $(-1,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+None of the required imbalances occurs in Lemma~\ref{lem:special}. Hence no colouring of
+$G_{34}$ satisfies R1--R6, and in particular $G_{34}$ has no Strong Wormald colouring.
+\end{proof}
+
+\section{Verification}\label{sec:verif}
+
+\paragraph{Formal proof.} Theorem~\ref{thm:main} is formalized in Lean~4 [2] with Mathlib [3].
+Definition~\ref{def:sw} is stated clause by clause, using Mathlib's notions of simple graph,
+connectedness and graph isomorphism, and the main theorem asserts that the statement ``every
+finite connected cubic graph of order $2\pmod 4$ has a Strong Wormald colouring'' is false. The
+finite facts (Lemmas~\ref{lem:plain} and~\ref{lem:special}, the centre cases and the final
+combination step) are split into 88 lemmas discharged by kernel-evaluated \texttt{decide}. The
+command \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}; there is no use of \texttt{sorry}, \texttt{native\_decide} or
+\texttt{bv\_decide}. Checking the file takes about 7--8 minutes.
+
+\paragraph{Independent exhaustive search.} Two exhaustive backtracking searches, written
+separately from each other and from the Lean proof, check the full Definition~\ref{def:sw}
+(including acyclicity and the complete comparison of path-length multisets) for every choice of
+$xy$. Neither finds a Strong Wormald colouring of $G_{34}$; they visit about
+$1.5\times10^8$ and $2.9\times10^8$ search nodes respectively (the first uses the symmetry
+between the colours to fix the orientation of $xy$). As controls, both find colourings for
+$K_{3,3}$ and for random connected cubic graphs of orders 26 and 30, and none for $3K_{3,3}$.
+
+\paragraph{Code.} The Lean file, the search programs and a script rebuilding $G_{34}$ from the
+description above are available at
+\url{https://github.com/ZhAkhZ/graffiti-conjectures-lean}.
+
+\section{Remarks}
+
+The proof uses only R1--R6, and in particular never uses acyclicity. The graph $G_{34}$ has
+three bridges. We do not know whether a connected counterexample of order 30 exists, or
+whether 2-connected or 3-connected counterexamples exist; Problem~3.12 may be of interest for
+those classes.
+
+\section*{Use of AI tools}
+
+This work was done with help from AI systems. No AI system is an author of this note. The
+author takes responsibility for its content. The correctness of Theorem~\ref{thm:main} does not
+rest on trust in these tools: it is certified by the Lean proof, which anyone can recheck, and
+confirmed by independent exhaustive searches.
+
+\begin{thebibliography}{9}
+\bibitem{AGLM} M. Abreu, J. Goedgebeur, D. Labbate, G. Mazzuoccolo, \emph{Colourings of cubic
+  graphs inducing isomorphic monochromatic subgraphs}, J. Graph Theory; arXiv:1705.06928.
+\bibitem{lean} L. de Moura, S. Ullrich, \emph{The Lean 4 theorem prover and programming
+  language}, in: Automated Deduction -- CADE 28, LNCS 12699, Springer, 2021, 625--635.
+\bibitem{mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings
+  of CPP 2020, ACM, 2020, 367--381.
+\end{thebibliography}
+
+\end{document}

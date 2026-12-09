@@ -1,7 +1,7 @@
 name = "GraffitiConjectures"
 version = "0.1.0"
 keywords = ["math", "graph-theory", "graffiti", "counterexample"]
-defaultTargets = ["GraffitiConjectures"]
+defaultTargets = ["GraffitiConjectures", "StrongWormald", "Bicirculant"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -15,3 +15,11 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "GraffitiConjectures"
+
+[[lean_lib]]
+name = "StrongWormald"
+srcDir = "StrongWormald"
+
+[[lean_lib]]
+name = "Bicirculant"
+srcDir = "Bicirculant/lean"

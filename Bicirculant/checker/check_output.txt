@@ -1,0 +1,46 @@
+== graph B(15015; 2310, {0, 1001, 3575, 455}, 1155) ==
+ok  : R = -R and T = -T
+ok  : 0 not in R, 0 not in T, 0 in S
+ok  : |S| = 4, |R| = |T| = 2
+ok  : R and T are disjoint
+ok  : no loops
+ok  : 30030 vertices
+ok  : 90090 edges (no coincident edges)
+ok  : 6-regular
+ok  : connected (BFS)
+ok  : gcd(m, S) = 13, so the spokes induce 13 components H(1155; S/13)
+ok  : a and b are coprime to gcd(m, S)
+ok  : gcd(m, R, S, T) = 1 (connectivity criterion, Prop. 2.9)
+ok  : B(m; a, S minus {0}, b) is disconnected (gcd = 3)
+ok  : B(m; a, S minus {455}, b) is disconnected (gcd = 11)
+ok  : B(m; a, S minus {3575}, b) is disconnected (gcd = 7)
+ok  : B(m; a, S minus {1001}, b) is disconnected (gcd = 5)
+== lifting data ==
+ok  : pattern has 26 steps
+ok  : total displacement D = 6604
+ok  : gcd(15015, 6604) = 13
+ok  : 26 * 1155 = 30030
+ok  : the 26 pattern vertices are pairwise distinct modulo 13
+ok  : they cover each of the 26 classes (layer, residue mod 13) exactly once
+ok  : each of the 26 steps is an outer edge, an inner edge or a spoke
+      projected pattern (layer, index mod 13): [(0, 0), (0, 4), (1, 4), (1, 2), (0, 2), (0, 11), (0, 7), (1, 7), (1, 5), (1, 3), (0, 3), (0, 12), (0, 8), (1, 8), (1, 6), (0, 6), (0, 10), (1, 10), (1, 12), (1, 1), (0, 1), (0, 5), (0, 9), (1, 9), (1, 11), (1, 0)]
+ok  : 1155 copies; the walk returns to u_0
+== cycle: regenerated from the 26-step pattern ==
+ok  : length is 30030
+ok  : no vertex repeated
+ok  : every vertex of the graph is visited
+ok  : all 30030 consecutive pairs (including the closing pair) are edges
+ok  : 30030 edges used
+      edge types used: {('inner', 1155): 9240, ('outer', 2310): 9240, ('spoke', 0): 2310, ('spoke', 455): 3465, ('spoke', 1001): 1155, ('spoke', 3575): 4620}
+== cycle: explicit vertex list cycle_from_certificate.txt ==
+ok  : length is 30030
+ok  : no vertex repeated
+ok  : every vertex of the graph is visited
+ok  : all 30030 consecutive pairs (including the closing pair) are edges
+ok  : 30030 edges used
+      edge types used: {('inner', 1155): 9240, ('outer', 2310): 9240, ('spoke', 0): 2310, ('spoke', 455): 3465, ('spoke', 1001): 1155, ('spoke', 3575): 4620}
+ALL CHECKS PASSED
+
+real	0m0.711s
+user	0m0.000s
+sys	0m0.015s

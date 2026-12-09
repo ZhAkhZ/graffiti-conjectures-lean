@@ -1,0 +1,318 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title{An explicit, formally verified Hamilton cycle in the bicirculant\\
+$B(15015;\,2310,\{0,455,3575,1001\},1155)$}
+\author{Akhmedakzhan Zholdasbek}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Bonvicini, Pisanski and \v{Z}itnik list the bicirculant
+\[ G=B(15015;\,2310,\{0,455,3575,1001\},1155) \]
+as an example not covered by their
+Hamiltonicity results \cite[\S5]{BPZ2}, \cite[\S7]{BPZ1}. We give an explicit Hamilton
+cycle of $G$. It is invariant under the translation $i\mapsto i+13$ and is obtained by
+lifting a $26$-vertex Hamilton cycle of the quotient by that translation. We state the
+lifting criterion for general bicirculants, verify its hypotheses for $G$, and report a
+formalization in Lean~4 with Mathlib, where the theorem is proved against Mathlib's
+standard predicate \lean{SimpleGraph.\allowbreak IsHamiltonian} with no unproved assumptions. We
+also observe that the existence of a Hamilton cycle in $G$ appears to follow from
+\cite[Proposition~6.2(ii)]{BPZ1}, whose hypotheses $G$ satisfies. The contribution of
+this note is therefore the explicit, machine-checked cycle, not a new existence result.
+\end{abstract}
+
+\section{Introduction}
+
+A \emph{bicirculant} is a graph admitting an automorphism with two orbits of equal size.
+The problem of determining which connected bicirculants are Hamiltonian has been reduced
+by Bonvicini, Pisanski and \v{Z}itnik to cyclic Haar graphs \cite{BPZ1}. In \cite{BPZ2}
+they treat bicirculants whose connection sets are not coprime to the order, and in
+\cite[\S5]{BPZ2} they list three graphs whose Hamiltonicity is not decided by the results
+stated there. One of them is
+\[
+  G=B(15015;\,2310,\{0,455,3575,1001\},1155).
+\]
+Not every connected bicirculant is Hamiltonian: the generalized Petersen graphs
+$GP(n,2)$ with $n\equiv5\pmod 6$, the Petersen graph $GP(5,2)$ among them, are not
+\cite{Alspach}. The conjecture studied in \cite{BPZ2} is that these are the only exceptions
+among connected regular bicirculants \cite[Conjecture~1]{BPZ2}. This note exhibits a
+Hamilton cycle in $G$ explicitly and verifies it formally.
+
+\section{Definitions and notation}
+
+Let $m\ge 2$ and let $R,S,T\subseteq\Z_m$ with $R=-R$, $T=-T$, $0\notin R\cup T$ and
+$0\in S$. The \emph{bicirculant} $B(m;R,S,T)$ has vertex set
+$\{u_i,v_i : i\in\Z_m\}$ and edge set
+\[
+  \{u_iu_{i+j}: j\in R\}\cup\{v_iv_{i+j}: j\in T\}\cup\{u_iv_{i+j}: j\in S\},
+  \qquad i\in\Z_m .
+\]
+We call the $u_i$ \emph{outer}, the $v_i$ \emph{inner}, and the edges $u_iv_{i+j}$
+\emph{spokes of type}~$j$. Following \cite{BPZ2}, $B(m;a,S,b)$ abbreviates
+$B(m;\{\pm a\},S,\{\pm b\})$. For $G$ we have $m=15015$, $R=\{\pm2310\}$,
+$T=\{\pm1155\}$ and $S=\{0,455,3575,1001\}$; the standing assumptions clearly hold. The
+graph $G$ has $30030$ vertices and is $6$-regular.
+
+For every $t\in\Z_m$ the map $\tau_t\colon u_i\mapsto u_{i+t},\ v_i\mapsto v_{i+t}$ is an
+automorphism of $B(m;R,S,T)$, since adjacency depends only on index differences.
+
+\section{A lifting criterion}
+
+A \emph{pattern} of length $k\ge1$ consists of layers $l_0,\dots,l_{k-1}\in\{u,v\}$ and
+integers $\delta_0,\dots,\delta_{k-1}$. Put $p_i=\delta_0+\dots+\delta_{i-1}$ (so $p_0=0$)
+and $D=p_k=\delta_0+\dots+\delta_{k-1}$, the \emph{displacement}. Indices of $l$ are read
+modulo~$k$. Step $i$ is \emph{admissible} if
+\[
+  \begin{cases}
+    \delta_i\in R & \text{if } l_i=l_{i+1}=u,\\
+    \delta_i\in T & \text{if } l_i=l_{i+1}=v,\\
+    \delta_i\in S & \text{if } l_i=u,\ l_{i+1}=v,\\
+    -\delta_i\in S & \text{if } l_i=v,\ l_{i+1}=u,
+  \end{cases}
+\]
+with all memberships read modulo $m$. Equivalently, for every $x\in\Z_m$ the vertices
+$(l_i,x)$ and $(l_{i+1},x+\delta_i)$ are adjacent, where $(u,x)=u_x$ and $(v,x)=v_x$.
+
+\begin{lemma}[lifting]\label{lem:lift}
+Let $m\ge2$ and $g=\gcd(m,D)$. Suppose that every step is admissible, that the pairs
+$(l_i,\ p_i \bmod g)$, $0\le i<k$, are pairwise distinct, and that $k=2g$. Then the
+sequence
+\[
+  w_{q,i}=(l_i,\ p_i+qD \bmod m),\qquad 0\le q<m/g,\ \ 0\le i<k,
+\]
+listed in lexicographic order of $(q,i)$, is a Hamilton cycle of $B(m;R,S,T)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Adjacency.} For $i<k-1$, $w_{q,i+1}=(l_{i+1},\,p_i+\delta_i+qD)$ is adjacent to
+$w_{q,i}$ by admissibility of step $i$ with $x=p_i+qD$. For $i=k-1$, the next term
+$w_{q+1,0}=(l_0,(q+1)D)$ equals $(l_k,\ p_{k-1}+\delta_{k-1}+qD)$ because
+$p_{k-1}+\delta_{k-1}=D$ and $l_k=l_0$; it is adjacent to $w_{q,k-1}$ by admissibility of
+step $k-1$.
+
+\emph{Closure.} Since $g\mid D$, $(m/g)D=m\cdot(D/g)\equiv0\pmod m$, so the term following
+$w_{m/g-1,\,k-1}$ is $(l_0,0)=w_{0,0}$, and the last term is adjacent to the first.
+
+\emph{Distinctness.} Suppose $w_{q,i}=w_{q',i'}$. Then $l_i=l_{i'}$ and
+$p_i+qD\equiv p_{i'}+q'D\pmod m$. Reducing modulo $g$, which divides both $m$ and $D$,
+gives $p_i\equiv p_{i'}\pmod g$, so $i=i'$ by hypothesis. Then $(q-q')D\equiv0\pmod m$;
+dividing by $g$ gives $(q-q')(D/g)\equiv0\pmod{m/g}$, and since $\gcd(D/g,m/g)=1$ we get
+$q\equiv q'\pmod{m/g}$, hence $q=q'$.
+
+\emph{Count.} There are $k\cdot m/g=2g\cdot m/g=2m\ge4$ distinct terms, which is the
+number of vertices. Hence the closed walk visits every vertex exactly once, and since it
+has at least $3$ vertices it is a cycle.
+\end{proof}
+
+Lemma~\ref{lem:lift} is the standard lifting of a Hamilton cycle from the quotient by a
+semiregular cyclic group of automorphisms; in voltage-graph language, a closed walk of
+length $k$ in the base graph whose net voltage has order $n$ lifts to closed walks of
+length $kn$ \cite[\S2.1]{GT}. For Cayley graphs the same principle is the Factor Group
+Lemma \cite[\S2.2]{WG}, \cite[Cor.~2.8]{KMMMS}. Since $G$ is not presented as a Cayley
+graph ($R\ne T$), we use the bicirculant form above.
+
+\section{The cycle}
+
+Take $m=15015$, $k=26$, and the pattern in Table~\ref{tab:pattern} ($u$ outer, $v$
+inner). The column $p_i\bmod 13$ is computed from the partial sums.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rcrrrl}
+\toprule
+$i$ & $l_i$ & $p_i$ & $p_i\bmod13$ & $\delta_i$ & edge used\\
+\midrule
+0 & $u$ & 0 & 0 & $-2310$ & outer\\
+1 & $u$ & $-2310$ & 4 & 455 & spoke 455\\
+2 & $v$ & $-1855$ & 4 & 1155 & inner\\
+3 & $v$ & $-700$ & 2 & $-3575$ & spoke 3575\\
+4 & $u$ & $-4275$ & 2 & 2310 & outer\\
+5 & $u$ & $-1965$ & 11 & 2310 & outer\\
+6 & $u$ & 345 & 7 & 3575 & spoke 3575\\
+7 & $v$ & 3920 & 7 & 1155 & inner\\
+8 & $v$ & 5075 & 5 & 1155 & inner\\
+9 & $v$ & 6230 & 3 & 0 & spoke 0\\
+10 & $u$ & 6230 & 3 & 2310 & outer\\
+11 & $u$ & 8540 & 12 & 2310 & outer\\
+12 & $u$ & 10850 & 8 & 455 & spoke 455\\
+13 & $v$ & 11305 & 8 & 1155 & inner\\
+14 & $v$ & 12460 & 6 & 0 & spoke 0\\
+15 & $u$ & 12460 & 6 & $-2310$ & outer\\
+16 & $u$ & 10150 & 10 & 3575 & spoke 3575\\
+17 & $v$ & 13725 & 10 & $-1155$ & inner\\
+18 & $v$ & 12570 & 12 & $-1155$ & inner\\
+19 & $v$ & 11415 & 1 & $-1001$ & spoke 1001\\
+20 & $u$ & 10414 & 1 & $-2310$ & outer\\
+21 & $u$ & 8104 & 5 & $-2310$ & outer\\
+22 & $u$ & 5794 & 9 & 3575 & spoke 3575\\
+23 & $v$ & 9369 & 9 & $-1155$ & inner\\
+24 & $v$ & 8214 & 11 & $-1155$ & inner\\
+25 & $v$ & 7059 & 0 & $-455$ & spoke 455\\
+\bottomrule
+\end{tabular}
+\caption{The 26-step pattern.}\label{tab:pattern}
+\end{table}
+
+\begin{theorem}\label{thm:main}
+$G=B(15015;2310,\{0,455,3575,1001\},1155)$ is Hamiltonian. More precisely, the $1155$
+translates of the pattern in Table~\ref{tab:pattern} by multiples of $D=6604$ form a
+Hamilton cycle of $G$, invariant under $\tau_{13}$.
+\end{theorem}
+
+\begin{proof}
+We check the hypotheses of Lemma~\ref{lem:lift}.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Admissibility.} Steps between two outer vertices have
+  $\delta_i=\pm2310\in R$; steps between two inner vertices have $\delta_i=\pm1155\in T$;
+  steps from $u$ to $v$ have $\delta_i\in\{455,3575\}\subseteq S$ (rows 1, 6, 12, 16, 22);
+  steps from $v$ to $u$ have $-\delta_i\in\{3575,0,1001,455\}\subseteq S$ (rows 3, 9, 14,
+  19, 25). The 26 steps comprise 8 outer, 8 inner and 10 spoke steps.
+\item \emph{Displacement.} $D=\sum\delta_i=6604=13\cdot508$. Since
+  $15015=13\cdot1155=3\cdot5\cdot7\cdot11\cdot13$ and $508=2^2\cdot127$ shares no prime
+  factor with $1155$, we get $g=\gcd(15015,6604)=13\cdot\gcd(1155,508)=13$. Thus
+  $k=26=2g$.
+\item \emph{Distinct classes.} The 26 pairs $(l_i,p_i\bmod13)$ in the table are
+  \begin{gather*}
+  (u,0),(u,4),(v,4),(v,2),(u,2),(u,11),(u,7),(v,7),(v,5),(v,3),(u,3),(u,12),(u,8),\\
+  (v,8),(v,6),(u,6),(u,10),(v,10),(v,12),(v,1),(u,1),(u,5),(u,9),(v,9),(v,11),(v,0),
+  \end{gather*}
+  which are all $26$ elements of $\{u,v\}\times\Z_{13}$, each once.
+\end{enumerate}
+Lemma~\ref{lem:lift} applies with $m/g=1155$. The cycle is invariant under $\tau_{13}$
+because it is a union of translates by the multiples of $D$, which generate the subgroup
+$13\Z_{15015}$.
+\end{proof}
+
+The cycle uses $9240$ outer edges, $9240$ inner edges and $2310,\,3465,\,1155,\,4620$
+spokes of types $0,\,455,\,1001,\,3575$ respectively.
+
+\section{Remarks}
+
+\paragraph{The quotient.} All spoke types are multiples of $13=\gcd(m,S)$
+($455=13\cdot35$, $3575=13\cdot275$, $1001=13\cdot77$), while $2310\equiv9$ and
+$1155\equiv11\pmod{13}$. Hence the quotient of $G$ by $\langle\tau_{13}\rangle$ has 26
+vertices $(l,r)\in\{u,v\}\times\Z_{13}$, outer edges $r\sim r\pm9$, inner edges
+$r\sim r\pm11$, and four parallel spokes at each $r$. Relabel $r\mapsto 6r$, a bijection
+of $\Z_{13}$ since $6\cdot11=66\equiv1$. The inner steps $\pm11$ become $\pm1$ and the
+outer steps $\pm9$ become $\pm54\equiv\pm2$, so the quotient is the generalized Petersen
+graph $GP(13,2)$ with every spoke of multiplicity $4$. As $13\equiv1\pmod6$, this is not
+one of the non-Hamiltonian $GP(n,2)$. The pattern projects to a Hamilton cycle of
+$GP(13,2)$; the choice of spoke type at each of its 10 spokes does not change the
+projection but determines $D$, and the choice made gives $\gcd(D/13,1155)=1$.
+
+\paragraph{Minimal period.} Suppose a pattern satisfies the hypotheses of
+Lemma~\ref{lem:lift} for $G$ with $13\nmid g$. Then $g\mid1155$, so both rim steps are
+$\equiv0\pmod g$ and a rim step would repeat a class modulo $g$; hence the pattern consists
+of spokes only, every $\delta_i$ is a multiple of $13$, and $13\mid\gcd(m,D)=g$, a
+contradiction. Therefore $13\mid g$, and $26$ is the shortest pattern length for which
+Lemma~\ref{lem:lift} can apply to $G$.
+
+\paragraph{Spanning subgraphs.} Each sub-bicirculant of $G$ obtained by deleting one
+spoke type is disconnected (the relevant gcds are $3,11,7,5$), so the theorem for
+bicirculants with at most three spoke types \cite[Thm.~1.1]{BPZ1} does not apply to a
+spanning subgraph.
+
+\section{Relation to the literature}
+
+\begin{itemize}
+\item $G$ appears to satisfy the hypotheses of \cite[Proposition~6.2(ii)]{BPZ1} (type II,
+  $|S|=4$): $\gcd(m,S)=13$, the rim steps are $9$ and $11\equiv7\cdot9$ modulo $13$, and
+  the associated parameters are $(\lambda,\mu,\rho)=(5,2,0)$, or $(1,6,0)$ with the layers
+  exchanged. That proposition asserts Hamiltonicity of such graphs via a multi-step
+  construction. This is in tension with the statement in \cite{BPZ2}, \cite{BPZ1} that $G$
+  is not covered. We checked the hypotheses only, not the proof of
+  \cite[Prop.~6.2]{BPZ1}.
+\item The preprint \cite{COQXY} asserts that every connected Cayley digraph on a
+  generalized dihedral group of order at least $4$ has a directed Hamilton cycle. Combined
+  with the reduction \cite[Thm.~1.3]{BPZ1}, this would imply Hamiltonicity of all
+  connected bicirculants with $|S|\ge4$, including $G$. An earlier version of
+  \cite{COQXY} was withdrawn; the current version is not peer-reviewed.
+\item Neither route produces an explicit cycle for $G$. We located no explicit Hamilton
+  cycle, certificate or formal proof for $G$ (search of arXiv, zbMATH Open, Semantic
+  Scholar, MathOverflow and GitHub, 8 December 2026; MathSciNet and Google Scholar not
+  accessed). This is a search result, not a priority claim.
+\item The other two graphs listed with $G$ in \cite[\S5]{BPZ2} also appear to satisfy
+  hypotheses of results quoted there: for $B(9240;2310,\{0,70,220,154\},1155)$,
+  $m/\gcd(m,S)=4620$ is even; for $B(3465;2310,\{0,35,77,275\},1155)$,
+  $2310\equiv-1155\pmod{3465}$, so $R=T$ and \cite{PJ} applies.
+\end{itemize}
+
+\section{Formal verification}
+
+The result is formalized in Lean~4.36.0 with Mathlib (tag \lean{v4.36.0}). The vertex
+type is \lean{Vertex m := ZMod m} $\oplus$ \lean{ZMod m} and the graph is defined directly from the
+edge set of \S2 by \lean{SimpleGraph.fromEdgeSet}; in slightly simplified form,
+\begin{verbatim}
+def B (m : Nat) (R S T : Set (ZMod m)) : SimpleGraph (Vertex m) :=
+  SimpleGraph.fromEdgeSet (edges m R S T)
+def B15015 : SimpleGraph (Vertex 15015) :=
+  B 15015 {2310, -2310} {0, 455, 3575, 1001} {1155, -1155}
+\end{verbatim}
+Lemma~\ref{lem:lift} is \lean{Bicirculant.isHamiltonian\_of\_pattern}, stated for
+arbitrary $R,S,T$ and $m\ge2$, with the condition $k=2g$ phrased as $k\cdot(m/g)=2m$.
+Its proof reduces Hamiltonicity to a cyclic enumeration of all $N\ge3$ vertices by
+consecutive adjacent vertices, then proves adjacency, closure and injectivity exactly as
+in \S3. Theorem~\ref{thm:main} is
+\begin{verbatim}
+theorem B15015_isHamiltonian : B15015.IsHamiltonian
+\end{verbatim}
+where \lean{IsHamiltonian} is Mathlib's \lean{SimpleGraph.IsHamiltonian}. The finite side
+conditions (admissibility of the 26 steps, $D=6604$, distinctness of the 26 classes, the
+gcd computation and the standing assumptions on $R,S,T$) are discharged by
+kernel-evaluated \lean{decide}. A clean rebuild of the project's own files, against a
+prebuilt Mathlib, completes successfully, and
+\begin{verbatim}
+#print axioms Bicirculant.B15015_isHamiltonian
+-- [propext, Classical.choice, Quot.sound]
+\end{verbatim}
+There are no uses of \lean{sorry}, \lean{native\_decide} or additional axioms. The cycle
+was also checked by an independent Python program built from the definition in \S2,
+which verifies all $30030$ adjacencies, closure and that every vertex occurs exactly
+once. The remarks of \S5 and the observations of \S6 are not formalized.
+
+\section*{Use of AI tools}
+
+This work was done with help from AI systems. No AI system is an author of this note. The
+author takes responsibility for its content. The correctness of Theorem~\ref{thm:main} does not
+rest on trust in any of these tools: it is certified by the Lean proof of \S7, which can be
+rechecked by anyone, and by the independent program described there.
+
+\begin{thebibliography}{9}
+\bibitem{BPZ2} S. Bonvicini, T. Pisanski, A. \v{Z}itnik, \emph{Hamilton cycles in
+  bicirculants with non-coprime connection sets}, arXiv:2611.05531v1 (2026).
+\bibitem{BPZ1} S. Bonvicini, T. Pisanski, A. \v{Z}itnik, \emph{On the hamiltonicity
+  problem of bicirculants: a reduction to cyclic Haar graphs}, arXiv:2604.21607v1 (2026).
+\bibitem{Alspach} B. Alspach, \emph{The classification of Hamiltonian generalized
+  Petersen graphs}, J. Combin. Theory Ser. B 34 (1983) 293--312.
+\bibitem{AZ} B. Alspach, C.-Q. Zhang, \emph{Hamilton cycles in cubic Cayley graphs on
+  dihedral groups}, Ars Combin. 28 (1989) 101--108.
+\bibitem{PJ} A. Pastine, D. Jaume, \emph{On Hamilton circuits in Cayley digraphs over
+  generalized dihedral groups}, Rev. Un. Mat. Argentina 53 (2012) 79--87.
+\bibitem{COQXY} J. Chen, J. Ou, Y.-L. Qin, B. Xia, K. Yuan, \emph{Hamilton cycles in
+  generalized dihedral Cayley graphs and digraphs}, arXiv:1810.13311v3 (2026).
+\bibitem{WG} D. Witte, J. A. Gallian, \emph{A survey: Hamiltonian cycles in Cayley
+  graphs}, Discrete Math. 51 (1984) 293--304.
+\bibitem{KMMMS} K. Kutnar, D. Maru\v{s}i\v{c}, D. W. Morris, J. Morris, P. \v{S}parl,
+  \emph{Hamiltonian cycles in Cayley graphs whose order has few prime factors},
+  arXiv:1009.5795v3.
+\bibitem{GT} J. L. Gross, T. W. Tucker, \emph{Topological Graph Theory}, Wiley (1987).
+\end{thebibliography}
+
+\end{document}
