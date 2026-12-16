@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Graph-theory problems settled in Lean 4, including a connected cubic graph with no Strong Wormald Colouring"
+type: software
+authors:
+  - family-names: Zholdasbek
+    given-names: Akhmedakzhan
+    affiliation: "Nazarbayev Intellectual School of Science and Mathematics, Almaty, Kazakhstan"
+repository-code: "https://github.com/ZhAkhZ/graffiti-conjectures-lean"
+url: "https://zhakhz.github.io/graffiti-conjectures-lean/"
+doi: 10.5281/zenodo.25021158
+license: Apache-2.0
+keywords:
+  - Strong Wormald Colouring
+  - cubic graph
+  - counterexample
+  - linear forest
+  - Graffiti.pc
+  - Lean 4
