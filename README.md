@@ -3,6 +3,10 @@
 
 # Graph-theory problems settled in Lean 4
 
+**Author: Akhmedakzhan Zholdasbek** (Nazarbayev Intellectual School of Science and Mathematics, Almaty, Kazakhstan)
+
+**Main result:** a connected cubic graph on 34 vertices with no Strong Wormald Colouring. It answers the connected version of Problem 3.12 of Abreu, Goedgebeur, Labbate and Mazzuoccolo in the negative. [Summary page](https://zhakhz.github.io/graffiti-conjectures-lean/) · [Paper (PDF)](papers/Strong_Wormald_counterexample.pdf)
+
 This repository settles six problems in graph theory. Every result is machine-checked in **Lean 4 + Mathlib**, using only Lean's standard axioms, and confirmed by independent checker programs.
 
 | # | Problem | Result | Lean theorem |

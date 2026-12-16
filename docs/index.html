@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No Strong Wormald Colouring: a 34-vertex counterexample | Akhmedakzhan Zholdasbek</title>
+<meta name="description" content="Akhmedakzhan Zholdasbek found a connected cubic graph on 34 vertices with no Strong Wormald Colouring, answering the connected version of Problem 3.12 of Abreu, Goedgebeur, Labbate and Mazzuoccolo.">
+<meta name="author" content="Akhmedakzhan Zholdasbek">
+<link rel="canonical" href="https://zhakhz.github.io/graffiti-conjectures-lean/">
+<meta name="citation_title" content="A connected cubic graph of order 34 with no Strong Wormald colouring">
+<meta name="citation_author" content="Zholdasbek, Akhmedakzhan">
+<meta name="citation_publication_date" content="2026/12">
+<meta name="citation_pdf_url" content="https://zhakhz.github.io/graffiti-conjectures-lean/Strong_Wormald_counterexample.pdf">
+<meta property="og:title" content="A connected cubic graph of order 34 with no Strong Wormald colouring">
+<meta property="og:description" content="Akhmedakzhan Zholdasbek found a connected cubic graph on 34 vertices with no Strong Wormald Colouring, answering the connected version of Problem 3.12 of Abreu, Goedgebeur, Labbate and Mazzuoccolo.">
+<meta property="og:url" content="https://zhakhz.github.io/graffiti-conjectures-lean/">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "A connected cubic graph of order 34 with no Strong Wormald colouring", "name": "A connected cubic graph of order 34 with no Strong Wormald colouring", "description": "Akhmedakzhan Zholdasbek found a connected cubic graph on 34 vertices with no Strong Wormald Colouring, answering the connected version of Problem 3.12 of Abreu, Goedgebeur, Labbate and Mazzuoccolo.", "datePublished": "2026-12", "author": {"@type": "Person", "name": "Akhmedakzhan Zholdasbek", "affiliation": "Nazarbayev Intellectual School of Science and Mathematics, Almaty, Kazakhstan", "url": "https://github.com/ZhAkhZ"}, "url": "https://zhakhz.github.io/graffiti-conjectures-lean/", "sameAs": ["https://doi.org/10.5281/zenodo.25021158", "https://github.com/ZhAkhZ/graffiti-conjectures-lean"], "keywords": "Strong Wormald Colouring, cubic graph, counterexample, linear forest, Lean 4", "creativeWorkStatus": "Preprint, not peer-reviewed"}</script>
+<style>
+:root{--bg:#fbfbf9;--ink:#1c2430;--soft:#5a6472;--line:#d9dcd6;--link:#1f5fa8;--bridge:#c4541a;--node:#fbfbf9}
+@media (prefers-color-scheme:dark){:root{--bg:#14181d;--ink:#e6e8ea;--soft:#a0a9b4;--line:#323a43;--link:#86b8f0;--bridge:#f08a4b;--node:#14181d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.06rem/1.6 Georgia,"Times New Roman",serif}
+main{max-width:42rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+h1{font-size:clamp(1.7rem,6vw,2.35rem);line-height:1.18;margin:0 0 .8rem;text-wrap:balance}
+h2{font-size:1.3rem;margin:2.4rem 0 .5rem}
+.by{color:var(--soft);margin:0} .by strong{color:var(--ink)}
+a{color:var(--link)}
+.links{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;padding:0;margin:1.3rem 0 0;list-style:none}
+figure{margin:2rem 0}
+svg{display:block;width:100%;max-width:30rem;margin:0 auto}
+line{stroke:var(--ink);stroke-width:1.8} line.bridge{stroke:var(--bridge);stroke-width:3}
+circle{fill:var(--node);stroke:var(--ink);stroke-width:1.8} circle.centre{fill:var(--bridge);stroke:var(--bridge)}
+figcaption{color:var(--soft);font-size:.95rem;margin-top:.8rem;text-align:center}
+code{font:.85rem/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+pre{border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;white-space:pre-wrap;margin:.6rem 0}
+li{margin:.35rem 0}
+</style>
+</head>
+<body>
+<main>
+<h1>A connected cubic graph with no Strong Wormald Colouring</h1>
+<p class="by"><strong>Akhmedakzhan Zholdasbek</strong><br>Nazarbayev Intellectual School of Science and Mathematics, Almaty, Kazakhstan<br>December 2026. Preprint, not peer-reviewed.</p>
+<ul class="links">
+<li><a href="Strong_Wormald_counterexample.pdf">Paper (PDF)</a></li>
+<li><a href="https://github.com/ZhAkhZ/graffiti-conjectures-lean">Lean proof and code</a></li>
+<li><a href="https://doi.org/10.5281/zenodo.25021158">Zenodo archive (DOI)</a></li>
+</ul>
+
+<h2>The result</h2>
+<p>Abreu, Goedgebeur, Labbate and Mazzuoccolo asked whether every cubic graph of order 2 (mod 4) has a Strong Wormald Colouring (Problem 3.12 of <a href="https://arxiv.org/abs/1705.06928">arXiv:1705.06928</a>). Their computer search found one for every such graph with at most 26 vertices.</p>
+<p>The answer is no, even for connected graphs. The connected cubic graph below, G<sub>34</sub>, has 34 vertices and no Strong Wormald Colouring.</p>
+
+<figure>
+<svg viewBox="-290 -306 580 506" role="img" aria-labelledby="figt"><title id="figt">The graph G34: a centre vertex joined by three bridges to three copies of an 11-vertex block</title>
+<line x1="46.0" y1="-212.0" x2="-46.0" y2="-252.0"/>
+<line x1="46.0" y1="-212.0" x2="-46.0" y2="-292.0"/>
+<line x1="46.0" y1="-252.0" x2="-46.0" y2="-212.0"/>
+<line x1="46.0" y1="-252.0" x2="-46.0" y2="-252.0"/>
+<line x1="46.0" y1="-252.0" x2="-46.0" y2="-292.0"/>
+<line x1="46.0" y1="-292.0" x2="-46.0" y2="-212.0"/>
+<line x1="46.0" y1="-292.0" x2="-46.0" y2="-252.0"/>
+<line x1="46.0" y1="-292.0" x2="-46.0" y2="-292.0"/>
+<line x1="27.6" y1="-108.0" x2="46.0" y2="-156.0"/>
+<line x1="27.6" y1="-108.0" x2="0.0" y2="-60.0"/>
+<line x1="27.6" y1="-108.0" x2="-46.0" y2="-156.0"/>
+<line x1="-27.6" y1="-108.0" x2="46.0" y2="-156.0"/>
+<line x1="-27.6" y1="-108.0" x2="0.0" y2="-60.0"/>
+<line x1="-27.6" y1="-108.0" x2="-46.0" y2="-156.0"/>
+<line x1="46.0" y1="-212.0" x2="46.0" y2="-156.0"/>
+<line x1="-46.0" y1="-212.0" x2="-46.0" y2="-156.0"/>
+<line class="bridge" x1="0.0" y1="0.0" x2="0.0" y2="-60.0"/>
+<line x1="160.6" y1="145.8" x2="241.2" y2="86.2"/>
+<line x1="160.6" y1="145.8" x2="275.9" y2="106.2"/>
+<line x1="195.2" y1="165.8" x2="206.6" y2="66.2"/>
+<line x1="195.2" y1="165.8" x2="241.2" y2="86.2"/>
+<line x1="195.2" y1="165.8" x2="275.9" y2="106.2"/>
+<line x1="229.9" y1="185.8" x2="206.6" y2="66.2"/>
+<line x1="229.9" y1="185.8" x2="241.2" y2="86.2"/>
+<line x1="229.9" y1="185.8" x2="275.9" y2="106.2"/>
+<line x1="79.7" y1="77.9" x2="112.1" y2="117.8"/>
+<line x1="79.7" y1="77.9" x2="52.0" y2="30.0"/>
+<line x1="79.7" y1="77.9" x2="158.1" y2="38.2"/>
+<line x1="107.3" y1="30.1" x2="112.1" y2="117.8"/>
+<line x1="107.3" y1="30.1" x2="52.0" y2="30.0"/>
+<line x1="107.3" y1="30.1" x2="158.1" y2="38.2"/>
+<line x1="160.6" y1="145.8" x2="112.1" y2="117.8"/>
+<line x1="206.6" y1="66.2" x2="158.1" y2="38.2"/>
+<line class="bridge" x1="0.0" y1="0.0" x2="52.0" y2="30.0"/>
+<line x1="-206.6" y1="66.2" x2="-195.2" y2="165.8"/>
+<line x1="-206.6" y1="66.2" x2="-229.9" y2="185.8"/>
+<line x1="-241.2" y1="86.2" x2="-160.6" y2="145.8"/>
+<line x1="-241.2" y1="86.2" x2="-195.2" y2="165.8"/>
+<line x1="-241.2" y1="86.2" x2="-229.9" y2="185.8"/>
+<line x1="-275.9" y1="106.2" x2="-160.6" y2="145.8"/>
+<line x1="-275.9" y1="106.2" x2="-195.2" y2="165.8"/>
+<line x1="-275.9" y1="106.2" x2="-229.9" y2="185.8"/>
+<line x1="-107.3" y1="30.1" x2="-158.1" y2="38.2"/>
+<line x1="-107.3" y1="30.1" x2="-52.0" y2="30.0"/>
+<line x1="-107.3" y1="30.1" x2="-112.1" y2="117.8"/>
+<line x1="-79.7" y1="77.9" x2="-158.1" y2="38.2"/>
+<line x1="-79.7" y1="77.9" x2="-52.0" y2="30.0"/>
+<line x1="-79.7" y1="77.9" x2="-112.1" y2="117.8"/>
+<line x1="-206.6" y1="66.2" x2="-158.1" y2="38.2"/>
+<line x1="-160.6" y1="145.8" x2="-112.1" y2="117.8"/>
+<line class="bridge" x1="0.0" y1="0.0" x2="-52.0" y2="30.0"/>
+<circle class="centre" cx="0.0" cy="0.0" r="8"/>
+<circle cx="46.0" cy="-292.0" r="6"/>
+<circle cx="46.0" cy="-252.0" r="6"/>
+<circle cx="46.0" cy="-212.0" r="6"/>
+<circle cx="-46.0" cy="-292.0" r="6"/>
+<circle cx="-46.0" cy="-252.0" r="6"/>
+<circle cx="-46.0" cy="-212.0" r="6"/>
+<circle cx="46.0" cy="-156.0" r="6"/>
+<circle cx="-46.0" cy="-156.0" r="6"/>
+<circle cx="27.6" cy="-108.0" r="6"/>
+<circle cx="-27.6" cy="-108.0" r="6"/>
+<circle cx="0.0" cy="-60.0" r="6"/>
+<circle cx="229.9" cy="185.8" r="6"/>
+<circle cx="195.2" cy="165.8" r="6"/>
+<circle cx="160.6" cy="145.8" r="6"/>
+<circle cx="275.9" cy="106.2" r="6"/>
+<circle cx="241.2" cy="86.2" r="6"/>
+<circle cx="206.6" cy="66.2" r="6"/>
+<circle cx="112.1" cy="117.8" r="6"/>
+<circle cx="158.1" cy="38.2" r="6"/>
+<circle cx="79.7" cy="77.9" r="6"/>
+<circle cx="107.3" cy="30.1" r="6"/>
+<circle cx="52.0" cy="30.0" r="6"/>
+<circle cx="-275.9" cy="106.2" r="6"/>
+<circle cx="-241.2" cy="86.2" r="6"/>
+<circle cx="-206.6" cy="66.2" r="6"/>
+<circle cx="-229.9" cy="185.8" r="6"/>
+<circle cx="-195.2" cy="165.8" r="6"/>
+<circle cx="-160.6" cy="145.8" r="6"/>
+<circle cx="-158.1" cy="38.2" r="6"/>
+<circle cx="-112.1" cy="117.8" r="6"/>
+<circle cx="-107.3" cy="30.1" r="6"/>
+<circle cx="-79.7" cy="77.9" r="6"/>
+<circle cx="-52.0" cy="30.0" r="6"/>
+</svg>
+<figcaption>G<sub>34</sub>: a centre joined by three bridges (orange) to three copies of an 11-vertex block.</figcaption>
+</figure>
+
+<h2>What the question means</h2>
+<p>In a cubic graph, every vertex has exactly three edges. Leave one edge <i>xy</i> uncoloured and colour all the others white or black. This is a Strong Wormald Colouring if:</p>
+<ul>
+<li>the white edges and the black edges each form a set of separate paths;</li>
+<li>the two sets are isomorphic, meaning they have the same path lengths;</li>
+<li>every path has at least two edges;</li>
+<li>the other two edges at <i>x</i> are white, and the other two at <i>y</i> are black.</li>
+</ul>
+
+<h2>Why it fails</h2>
+<p>If the two sets of paths match, they contain the same number of 2-edge paths and the same number of 3-edge paths. Both numbers can be counted locally. The centre of G<sub>34</sub> is always the middle of a 2-edge path in one colour, and a finite case analysis shows that the three blocks can never restore the balance.</p>
+
+<h2>How it was checked</h2>
+<p>The theorem is formalized in Lean 4 with Mathlib, using only the standard axioms. Two separately written exhaustive searches also find no colouring. The graph in graph6 format is:</p>
+<pre><code>a?Lr_??O[B@K????????B??w?B_???????AB_??o??e????????????????W???M???@o?????????????GM????E????H_</code></pre>
+<p>This work was done with help from AI tools.</p>
+
+<h2>Other results in the repository</h2>
+<ul>
+<li>Counterexamples to conjectures 108, 281 and 302 of <i>Written on the Wall II</i>, a list generated by the program Graffiti.pc.</li>
+<li>A proof of conjecture 137 from the same list, for connected graphs with at least two vertices.</li>
+<li>An explicit Hamilton cycle in the bicirculant B(15015; 2310, {0, 455, 3575, 1001}, 1155).</li>
+</ul>
+
+<h2>Open questions</h2>
+<p>It is not known to the author whether a connected counterexample of order 30 exists, or whether there is one without bridges.</p>
+</main>
+</body>
+</html>
