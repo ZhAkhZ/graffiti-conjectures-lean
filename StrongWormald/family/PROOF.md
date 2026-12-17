@@ -1,6 +1,8 @@
 # An infinite family of connected cubic graphs of order 2 (mod 4) with no Strong Wormald colouring
 
-Status: hand proof, draft. Not yet formalised.
+Status: hand proof. The theorem is also checked in Lean (`../StrongWormaldFamily.lean`), for trees with at least one node;
+the Lean proof replaces the induction by a count and checks Lemmas 3 and 4 over all 2048 colourings of the block.
+Plain-language version: [EXPLAINED.md](EXPLAINED.md).
 
 ## Definitions
 

@@ -1,14 +1,18 @@
 # Strong Wormald colourings: progress
 
-Branch `strong-wormald-family`, local only. Labels: PROVED (hand proof, see status), COMPUTED (with range), CONJECTURED.
+Branch `strong-wormald-family`, local only. Labels: LEAN (checked by Lean), PROVED (hand proof), COMPUTED (with range), CONJECTURED.
 
 ## Results
 
-1. PROVED by hand (family/PROOF.md; checked by an independent AI reviewer, not by a human expert), not yet in Lean. Goal B.
+0. LEAN (18 Dec 2026). `StrongWormald.infinite_family`: for every k there is a connected cubic graph of order 34 + 24k with no Strong Wormald
+   colouring. `StrongWormald.Family.inflate_no_sw`: the general theorem for trees with w != b. Axioms: propext, Classical.choice,
+   Quot.sound. This settles goal A and covers goal B (Lemmas 3 and 4 are by hand in PROOF.md, by a 2048-case kernel check in Lean).
+
+1. PROVED by hand (family/PROOF.md; checked by an independent AI reviewer, not by a human expert); its conclusion is in Lean. Goal B.
    In a copy of the 11-vertex block that does not involve xy ("plain"), the bridge is the only edge of its colour at the root, and the bridge's colour has exactly one more
    even-length path than the other colour. In the block containing xy the two numbers also differ by exactly 1.
    So in G34 the surplus of even-length paths of one colour is 1 + 1 + 1 +- 1 = 4 or 2, never 0.
-2. PROVED by hand, not yet in Lean. Goal A. T a tree with all degrees 1 or 3 and t >= 1 nodes of degree 3; replace each leaf by
+2. PROVED by hand and LEAN. Goal A. T a tree with all degrees 1 or 3 and t >= 1 nodes of degree 3; replace each leaf by
    the block. The graph has order 12t + 22 = 2 (mod 4). If the two bipartition classes of the nodes have sizes w != b,
    it has no Strong Wormald colouring (surplus 4(w-b), changed by at most 2). Every odd t works: orders 34, 58, 82, ...
 3. COMPUTED. Trees with t <= 5 (7 trees, orders 34 to 82; all trees for t <= 5): no colouring exactly when w != b. Two independent programs:
@@ -41,8 +45,21 @@ Branch `strong-wormald-family`, local only. Labels: PROVED (hand proof, see stat
   (2,1), (-1,-2) or, if cycles are allowed, (0,0), so nothing has a fixed sign. Counting all even-length paths does.
 - Note: the old proof never used acyclicity. The new one does (Lemmas 1 and 2).
 
+## Goal C: are bridges essential? (open)
+
+Working files: E:/ProjectsPS/Math/work/P06/bridgeless (not in the repository). Nothing below is in Lean.
+
+- PROVED by hand: an SWC exists if and only if V = W u B with G[W], G[B] isomorphic linear forests, where the graph of W-B edges has exactly one tree
+  component and all its other components have exactly one cycle. xy can then be any edge of the tree.
+- PROVED by hand: let K be K3,3 minus an edge. In a connected bridgeless cubic multigraph replace one edge by an even chain of K's (or nothing) and
+  every other edge by an odd chain. The result, if simple, always has an SWC, because a bridgeless cubic graph can be cut into two connected halves of equal size.
+- PROVED by hand (doubling): gadgets that always pick more than half of their outgoing edges, as our block does, exist for bridgeless graphs only if some bridgeless
+  cubic graph has no such colouring even without the balance condition. Whether one exists is under study.
+- COMPUTED: about 24600 bridgeless graphs built from gadgets with two exits, and about 60 built from the pieces of Proposition 5.8 of 1705.06928, all have an SWC.
+- Failed: gadgets with two exits (their two ends choose colours independently and the surpluses cancel); repeating the 0 (mod 4) obstruction of
+  Proposition 5.8 (one uncoloured edge loosens the whole structure, not just one place).
+
 ## Next steps
 
-1. Formalise: vertex form, Lemmas 1 to 4, then induction on the tree.
-2. Goal C: the argument uses bridges in two places (the root picks the bridge; components cannot leave a block).
-   Look for a block with two or three outgoing edges and the same two properties.
+1. Goal C, round 2.
+2. With approval: add the family to the note and README, credit the papers above, push.

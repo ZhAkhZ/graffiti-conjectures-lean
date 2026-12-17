@@ -21,5 +21,9 @@ name = "StrongWormald"
 srcDir = "StrongWormald"
 
 [[lean_lib]]
+name = "StrongWormaldFamily"
+srcDir = "StrongWormald"
+
+[[lean_lib]]
 name = "Bicirculant"
 srcDir = "Bicirculant/lean"
