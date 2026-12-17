@@ -1,7 +1,7 @@
 name = "GraffitiConjectures"
 version = "0.1.0"
 keywords = ["math", "graph-theory", "graffiti", "counterexample"]
-defaultTargets = ["GraffitiConjectures", "StrongWormald", "Bicirculant"]
+defaultTargets = ["GraffitiConjectures", "StrongWormald", "StrongWormaldFamily", "Bicirculant"]
 
 [leanOptions]
 pp.unicode.fun = true

@@ -1,4 +1,5 @@
 import StrongWormaldFamily.Caterpillar
+import StrongWormaldFamily.Sanity
 
 /-!
 # Infinitely many connected cubic graphs of order 2 (mod 4) without a Strong Wormald colouring
@@ -7,6 +8,8 @@ import StrongWormaldFamily.Caterpillar
 
 In plain words: for every `k = 0, 1, 2, …` there is a connected graph with `34 + 24 k` vertices, every vertex
 having exactly three neighbours, whose edges cannot be coloured in the way Problem 3.12 asks for.
+
+`StrongWormaldFamily/Sanity.lean` proves that `K_{3,3}` does have such a colouring, so the definition can be satisfied.
 -/
 
 open SimpleGraph
