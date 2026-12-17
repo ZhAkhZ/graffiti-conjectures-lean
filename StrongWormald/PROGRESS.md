@@ -64,7 +64,7 @@ Working files: E:/ProjectsPS/Math/work/P06/bridgeless (not in the repository). N
 - PROVED by hand (reviewed by a second AI agent, not by a mathematician): a ring of an odd number of K's has no plain colouring. So such bridgeless graphs do exist, and our first guess was wrong.
 - PROVED by hand, USING A COMPUTATION: a gadget with two exits has a colouring that needs to push through at most one of them, provided the 3-edge-connected components of its closure
   have at most 16 vertices. So the mechanism of our bridged block (always pushing through more than half of the exits) cannot work for those gadgets. The review found one false side
-  statement (deleted; nothing used it) and three gaps (closed). The computation covers all 3-edge-connected cubic graphs up to order 16; three independent programs agree up to order 14.
+  statement (deleted; nothing used it) and three gaps (closed). The computation covers all 3-edge-connected cubic graphs up to order 16; three independent programs agree up to order 14, and two at order 16.
   Without the size limit this is CONJECTURED.
 - COMPUTED: every bridgeless cubic graph of order 6, 10, 14 or 18 has an SWC. The smallest numbers of SWCs are 36, 144, 120 and 576.
 - HEURISTIC: a guided (not exhaustive) search at order 22 met no graph with fewer than 5664 SWCs.
