@@ -70,7 +70,7 @@ Working files: E:/ProjectsPS/Math/work/P06/bridgeless (not in the repository). N
   Formally: if a 3-edge-connected cubic graph is put together along 3-edge-cuts from cyclically 4-edge-connected pieces with at most 10 vertices, then every signature class has a "0-state"
   (the signed form of a plain colouring), except the balanced class of theta, K4 and K3,3. So every such simple graph except K3,3 has a plain colouring.
   In plain words: if a network splits into small blocks by cutting three wires at a time, each block can be shrunk to a dot without losing anything, apart from two tiny blocks that need separate care.
-  The finite check behind it (orders 4 to 10, 73728 cases at order 10) was repeated with a program written from scratch, with the same result. This does not yet extend the statement about gadgets
+  The finite check behind it (orders 4 to 10, 73728 cases at order 10) was repeated with a program written from scratch, with the same result. Order 12 (4063232 cases) also passes, so 10 can be replaced by 12; at order 12 only one program has run the full check. This does not yet extend the statement about gadgets
   with two exits, which also needs the second half of the conjecture.
 - COMPUTED: every bridgeless cubic graph of order 6, 10, 14 or 18 has an SWC. The smallest numbers of SWCs are 36, 144, 120 and 576.
 - HEURISTIC: a guided (not exhaustive) search at order 22 met no graph with fewer than 5664 SWCs.
