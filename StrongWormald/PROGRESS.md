@@ -66,6 +66,12 @@ Working files: E:/ProjectsPS/Math/work/P06/bridgeless (not in the repository). N
   have at most 16 vertices. So the mechanism of our bridged block (always pushing through more than half of the exits) cannot work for those gadgets. The review found one false side
   statement (deleted; nothing used it) and three gaps (closed). The computation covers all 3-edge-connected cubic graphs up to order 16; three independent programs agree up to order 14, and two at order 16.
   Without the size limit this is CONJECTURED.
+- PROVED by hand, USING A COMPUTATION (written by one AI agent, checked by another, not by a mathematician): the first half of that conjecture holds for infinitely many graphs of unlimited size.
+  Formally: if a 3-edge-connected cubic graph is put together along 3-edge-cuts from cyclically 4-edge-connected pieces with at most 10 vertices, then every signature class has a "0-state"
+  (the signed form of a plain colouring), except the balanced class of theta, K4 and K3,3. So every such simple graph except K3,3 has a plain colouring.
+  In plain words: if a network splits into small blocks by cutting three wires at a time, each block can be shrunk to a dot without losing anything, apart from two tiny blocks that need separate care.
+  The finite check behind it (orders 4 to 10, 73728 cases at order 10) was repeated with a program written from scratch, with the same result. This does not yet extend the statement about gadgets
+  with two exits, which also needs the second half of the conjecture.
 - COMPUTED: every bridgeless cubic graph of order 6, 10, 14 or 18 has an SWC. The smallest numbers of SWCs are 36, 144, 120 and 576.
 - HEURISTIC: a guided (not exhaustive) search at order 22 met no graph with fewer than 5664 SWCs.
 - COMPUTED: 17 graphs made from K3,3 by inserting K's into its edges (orders 18, 30, 42) all have an SWC. Seven of them, those with an even number of K's in each edge, have no plain
