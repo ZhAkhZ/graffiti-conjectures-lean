@@ -54,12 +54,31 @@ Working files: E:/ProjectsPS/Math/work/P06/bridgeless (not in the repository). N
 - PROVED by hand: let K be K3,3 minus an edge. In a connected bridgeless cubic multigraph replace one edge by an even chain of K's (or nothing) and
   every other edge by an odd chain. The result, if simple, always has an SWC, because a bridgeless cubic graph can be cut into two connected halves of equal size.
 - PROVED by hand (doubling): gadgets that always pick more than half of their outgoing edges, as our block does, exist for bridgeless graphs only if some bridgeless
-  cubic graph has no such colouring even without the balance condition. Whether one exists is under study.
+  cubic graph has no such colouring even without the balance condition (no "plain colouring").
 - COMPUTED: about 24600 bridgeless graphs built from gadgets with two exits, and about 60 built from the pieces of Proposition 5.8 of 1705.06928, all have an SWC.
 - Failed: gadgets with two exits (their two ends choose colours independently and the surpluses cancel); repeating the 0 (mod 4) obstruction of
   Proposition 5.8 (one uncoloured edge loosens the whole structure, not just one place).
 
+### Round 2
+
+- HAND PROOF, STILL UNDER REVIEW: a ring of an odd number of K's has no plain colouring, so such bridgeless graphs do exist and our first guess was wrong. But a gadget
+  with two exits always has a plain colouring with at most one exit picked from inside, provided the 3-edge-connected pieces of its closure have at most 16 vertices
+  (this uses an exhaustive computation). So the mechanism of our bridged block cannot work for those gadgets. The case without a size limit is CONJECTURED.
+- COMPUTED: every bridgeless cubic graph of order 6, 10, 14 or 18 has an SWC. The smallest numbers of SWCs are 36, 144, 120 and 576.
+- HEURISTIC: a guided (not exhaustive) search at order 22 met no graph with fewer than 5664 SWCs.
+- COMPUTED: 17 graphs without a plain colouring (K3,3 with K's inserted in a star or a matching; orders 18, 30, 42) all have an SWC. The free edge xy repairs them.
+- Failed, "necklace": put rigid two-exit gadgets in a long ring, so that the ring splits into two arcs of opposite sign, and choose three kinds of gadget whose surpluses
+  two cuts cannot halve. COMPUTED with exact arithmetic for 1340 units made from 33 rigid gadgets: every unit can average the same multiple of (1, 3, -3) (surplus of
+  components of sizes 1, 2, 3) in both directions, so one number decides the balance and moving the two cuts makes it zero up to rounding. This concerns averages
+  for this library only. It does not prove that every ring has an SWC, and we do not know why (1, 3, -3) always occurs.
+
+### Goal C in plain words
+
+With bridges, each block is a room with one door, and it always pushes the same surplus out through that door. The surpluses add up and the two colours cannot match.
+Without bridges every room has at least two doors. In every case we could test, the second door gives enough freedom for a surplus here to be cancelled by a surplus
+there. So we found no bridgeless counterexample, but we also have no proof that there is none. The question is open.
+
 ## Next steps
 
-1. Goal C, round 2.
+1. Goal C: finish the review of the two-exit result and try to remove the limit of 16 vertices.
 2. With approval: add the family to the note and README, credit the papers above, push.
