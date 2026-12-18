@@ -3,6 +3,10 @@
 
 # Graph-theory problems settled in Lean 4
 
+**Author: Akhmedakzhan Zholdasbek** (Nazarbayev Intellectual School of Science and Mathematics, Almaty, Kazakhstan)
+
+**Main result:** a connected cubic graph on 34 vertices with no Strong Wormald Colouring. It answers the connected version of Problem 3.12 of Abreu, Goedgebeur, Labbate and Mazzuoccolo in the negative. [Summary page](https://zhakhz.github.io/graffiti-conjectures-lean/) · [Paper (PDF)](papers/Strong_Wormald_counterexample.pdf) · [Paper DOI](https://doi.org/10.5281/zenodo.25292764)
+
 This repository settles six problems in graph theory. Every result is machine-checked in **Lean 4 + Mathlib**, using only Lean's standard axioms, and confirmed by independent checker programs.
 
 | # | Problem | Result | Lean theorem |
@@ -134,7 +138,7 @@ python scripts/check_wowii137.py 6   # min of path(G)·p(Ḡ) over connected gra
 
 ## Papers
 
-* [papers/Strong_Wormald_counterexample.pdf](papers/Strong_Wormald_counterexample.pdf): *A connected cubic graph of order 34 with no Strong Wormald colouring* (result 5).
+* [papers/Strong_Wormald_counterexample.pdf](papers/Strong_Wormald_counterexample.pdf): *A connected cubic graph of order 34 with no Strong Wormald colouring* (result 5). DOI: [10.5281/zenodo.25292764](https://doi.org/10.5281/zenodo.25292764).
 * [papers/Hamilton_cycle_formal_paper.pdf](papers/Hamilton_cycle_formal_paper.pdf): *An explicit, formally verified Hamilton cycle in the bicirculant B(15015; 2310, {0, 455, 3575, 1001}, 1155)* (result 6).
 
 ## How this work was done
@@ -148,7 +152,8 @@ This work was done with help from AI tools. All results are machine-checked in L
 * S. Bonvicini, T. Pisanski, A. Žitnik, *Hamilton cycles in bicirculants with non-coprime connection sets*, arXiv:2611.05531.
 * S. Bonvicini, T. Pisanski, A. Žitnik, *On the hamiltonicity problem of bicirculants: a reduction to cyclic Haar graphs*, arXiv:2604.21607.
 * google-deepmind/formal-conjectures. https://github.com/google-deepmind/formal-conjectures
-* Archived at Zenodo: https://doi.org/10.5281/zenodo.25021158
+* This repository, archived at Zenodo: https://doi.org/10.5281/zenodo.25021158
+* Paper on result 5, archived at Zenodo: https://doi.org/10.5281/zenodo.25292764
 
 ## License
 

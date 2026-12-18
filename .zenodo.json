@@ -1,0 +1,32 @@
+{
+  "title": "Graph-theory problems settled in Lean 4, including a connected cubic graph with no Strong Wormald Colouring",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Zholdasbek, Akhmedakzhan",
+      "affiliation": "Nazarbayev Intellectual School of Science and Mathematics, Almaty, Kazakhstan"
+    }
+  ],
+  "description": "<p>Six graph-theory results, machine-checked in Lean 4 with Mathlib using only the standard axioms. The main one is a connected cubic graph on 34 vertices with no Strong Wormald Colouring, which gives a negative answer to the connected version of Problem 3.12 of Abreu, Goedgebeur, Labbate and Mazzuoccolo (arXiv:1705.06928).</p><p>The others are counterexamples to conjectures 108, 281 and 302 of Written on the Wall II (Graffiti.pc), a proof of conjecture 137 for connected graphs with at least two vertices, and an explicit Hamilton cycle in the bicirculant B(15015; 2310, {0, 455, 3575, 1001}, 1155).</p><p>This work was done with help from AI tools. It has not been peer-reviewed.</p>",
+  "keywords": [
+    "Strong Wormald Colouring",
+    "cubic graph",
+    "counterexample",
+    "linear forest",
+    "graph theory",
+    "Graffiti.pc",
+    "Written on the Wall II",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:1705.06928",
+      "relation": "references",
+      "scheme": "arxiv"
+    }
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "language": "eng"
+}
