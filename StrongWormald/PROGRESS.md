@@ -23,6 +23,18 @@ Branch `strong-wormald-family`, local only. Labels: LEAN (checked by Lean), PROV
    arXiv:1504.03500 of order 22 to 34, and the trees with w = b (orders 46 and 70). 3K3,3 has none, as expected.
 4. COMPUTED. Every lemma in PROOF.md holds for all colourings of the block (family/check_lemmas.py).
 5. CONJECTURED. If w = b the graph always has a Strong Wormald colouring (true for t = 2 and the path with t = 4).
+6. CHECK of the family proof (18 Dec 2026): six separate AI checkers (definition against the paper, global argument,
+   Lemmas 1-2, Lemmas 3-4, Lean audit, fresh computer search). No error found. Not checked by a human expert.
+   - The definition was compared with the arXiv TeX source: it is Definition 3.8 in v2 (3.9 in v1); the Lean definition
+     is never stricter than the paper's. "Paths of length at least 2" is in the definition, and the result depends on it:
+     without that rule G34 can be coloured (COMPUTED).
+   - COMPUTED again by programs written from the definition only: no colouring for orders 34, 58, 70 (star), 82 (path
+     and spider); a colouring exists for w = b (orders 46 and 70) and for 15 graphs with one block replaced.
+   - The checkers found seven places where PROOF.md skipped a true step, and symbols with two meanings. PROOF.md is
+     revised: the steps are written out, Lemma 3 states which colour is ahead, and T, L, w are no longer reused.
+     A seventh checker re-read the revised text (no error; four wording points, applied afterwards).
+   - Still to fix (Lean comments only; changing them means a rebuild): `StrongWormald.lean` line 11 puts "(connected)"
+     inside a quotation of Problem 3.12; `Sanity.lean` line 44 says "cubic, connected" but only cubic is proved.
 
 ## Comparison with earlier work (papers opened)
 

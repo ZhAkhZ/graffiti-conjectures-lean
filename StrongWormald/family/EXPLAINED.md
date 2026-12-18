@@ -6,7 +6,7 @@ The full hand proof is in [PROOF.md](PROOF.md); the Lean proof is in `StrongWorm
 ## What is proved
 
 **Formal (Lean: `infinite_family`).** For every k >= 0 there is a connected cubic graph G with |V(G)| = 34 + 24k, so
-|V(G)| = 2 (mod 4), that has no Strong Wormald colouring (Definition 3.8 of arXiv:1705.06928).
+|V(G)| = 2 (mod 4), that has no Strong Wormald colouring (Definition 3.8 of arXiv:1705.06928v2).
 
 **Plain words.** Think of dots joined by lines, where every dot has exactly three lines. The question was: can you always leave one line
 blank and paint all other lines white or black so that the white lines and the black lines form exactly the same collection of
