@@ -8,7 +8,9 @@ import Mathlib.Tactic.Tauto
 /-!
 # Abreu–Goedgebeur–Labbate–Mazzuoccolo, Problem 3.12 (arXiv:1705.06928), connected version
 
-"Does every (connected) cubic graph of order 2 (mod 4) have a Strong Wormald Colouring?"
+"Does every cubic graph of order 2 (mod 4) have a Strong Wormald Colouring?"
+
+Read literally this fails for the disconnected graph 3K3,3, so this file treats connected graphs.
 
 Strong Wormald colouring (Def. 3.8): an edge `xy` is left uncoloured, the remaining edges are coloured
 white/black so that both monochromatic subgraphs are isomorphic linear forests whose paths all have

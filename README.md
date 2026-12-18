@@ -5,7 +5,7 @@
 
 **Author: Akhmedakzhan Zholdasbek** (Nazarbayev Intellectual School of Science and Mathematics, Almaty, Kazakhstan)
 
-**Main result:** a connected cubic graph on 34 vertices with no Strong Wormald Colouring. It answers the connected version of Problem 3.12 of Abreu, Goedgebeur, Labbate and Mazzuoccolo in the negative. [Summary page](https://zhakhz.github.io/graffiti-conjectures-lean/) · [Paper (PDF)](papers/Strong_Wormald_counterexample.pdf) · [Paper DOI](https://doi.org/10.5281/zenodo.25292764)
+**Main result:** a connected cubic graph on 34 vertices with no Strong Wormald Colouring, and (December 2026) an infinite family of such graphs, of orders 34, 58, 82, …. They answer the connected version of Problem 3.12 of Abreu, Goedgebeur, Labbate and Mazzuoccolo in the negative. [Summary page](https://zhakhz.github.io/graffiti-conjectures-lean/) · [Paper (PDF)](papers/Strong_Wormald_counterexample.pdf) · [Paper DOI](https://doi.org/10.5281/zenodo.25292764)
 
 This repository settles six problems in graph theory. Every result is machine-checked in **Lean 4 + Mathlib**, using only Lean's standard axioms, and confirmed by independent checker programs.
 
@@ -15,10 +15,10 @@ This repository settles six problems in graph theory. Every result is machine-ch
 | 2 | WOWII Conjecture 137 (Graffiti.pc) | **True** for every connected graph with ≥ 2 vertices | `WOWII137.conjecture137_nontrivial` |
 | 3 | WOWII Conjecture 281 (Graffiti.pc) | **False.** A 19-vertex counterexample, and an unbounded family | `WOWII281.not_conjecture281` |
 | 4 | WOWII Conjecture 302 (Graffiti.pc) | **False.** An 18-vertex counterexample | `WOWII302.not_conj302` |
-| 5 | Abreu–Goedgebeur–Labbate–Mazzuoccolo, Problem 3.12 (connected case) | **False.** A connected cubic graph on 34 vertices with no Strong Wormald colouring | `StrongWormald.not_conjecture` |
+| 5 | Abreu–Goedgebeur–Labbate–Mazzuoccolo, Problem 3.12 (connected case) | **False.** A connected cubic graph on 34 vertices with no Strong Wormald colouring, and an infinite family (orders 34 + 24k) | `StrongWormald.not_conjecture`, `StrongWormald.infinite_family` |
 | 6 | Bonvicini–Pisanski–Žitnik, the bicirculant B(15015; 2310, {0, 455, 3575, 1001}, 1155) | **Hamiltonian.** An explicit Hamilton cycle | `Bicirculant.B15015_isHamiltonian` |
 
-There is no `sorry`, `native_decide`, `bv_decide` or `implemented_by` anywhere. Finite checks use kernel-evaluated `decide`. The mathematics of results 1–5 is explained in [WRITEUP.md](WRITEUP.md); short papers on results 5 and 6 are in [papers/](papers/).
+There is no `sorry`, `native_decide`, `bv_decide` or `implemented_by` anywhere. Finite checks use kernel-evaluated `decide`. The mathematics of results 1–5 is explained in [WRITEUP.md](WRITEUP.md); short papers on results 5 and 6 are in [papers/](papers/). The infinite family in result 5 is explained in [StrongWormald/family/](StrongWormald/family/).
 
 ## Results 1–4: Graffiti.pc conjectures
 
@@ -58,7 +58,7 @@ The Lean statement `StrongWormald.Conjecture` quantifies over all finite connect
 
 ```
 $ lake build StrongWormald
-info: StrongWormald/StrongWormald.lean:10524:0: 'StrongWormald.not_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StrongWormald/StrongWormald.lean:10526:0: 'StrongWormald.not_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 **How to verify.**
@@ -73,6 +73,24 @@ gcc -O2 -o search_b StrongWormald/scripts/search_b.c
 ```
 
 `search_a` and `search_b` are two exhaustive backtracking searches, written separately from each other and from the Lean proof. They check the full definition (including acyclicity and the comparison of path-length multisets) for every choice of the uncoloured edge. As controls, both find colourings for K₃,₃ and for random connected cubic graphs of orders 26 and 30, and none for 3K₃,₃ (inputs in `StrongWormald/data/`).
+
+### An infinite family, with a proof that does not enumerate colourings
+
+**Result.** Take a tree in which every vertex has degree 1 or 3, with t ≥ 1 vertices of degree 3, and replace every leaf with a copy of the 11-vertex block of G₃₄. This gives a connected cubic graph of order 12t + 22, which is 2 (mod 4). The vertices of degree 3 of the tree fall into two classes (its bipartition). If the two classes have different sizes, the graph has no Strong Wormald colouring. Every odd t qualifies, so there are connected examples of every order 34 + 24k. G₃₄ is the case t = 1.
+
+**Why, in plain words.** Give each vertex the colour it sees on two of its edges. A path with an even number of edges then becomes a group of an odd number of same-coloured vertices, so the two colours must have equally many such odd groups. Each block always gives one colour exactly one odd group more than the other, and it is always the colour opposite to the block's root. Adding this up over the tree, one colour is ahead by 4·(difference of the two class sizes), give or take 2 for the block that contains the uncoloured edge. That is never zero.
+
+* The full proof by hand: [StrongWormald/family/PROOF.md](StrongWormald/family/PROOF.md). A step-by-step explanation without formulas: [StrongWormald/family/EXPLAINED.md](StrongWormald/family/EXPLAINED.md).
+* Lean: `StrongWormald.infinite_family` (the orders 34 + 24k) and `StrongWormald.Family.inflate_no_sw` (any such tree), in `StrongWormald/StrongWormaldFamily.lean` and the folder `StrongWormald/StrongWormaldFamily/`. They use the same definition `IsSWColouring` as the 34-vertex result. The facts about the block (`lemma1`, `lemma2`, `lemma3`, `block_plain` in `BlockSpec.lean`) are proved by the case analysis of the hand proof. No colouring is enumerated.
+* Computer checks, not part of the Lean proof: for all seven trees with t ≤ 5 (orders 34 to 82), two separately written programs in `StrongWormald/family/` find a colouring exactly when the two classes have equal size (t = 2 and the path with t = 4). So the condition on the classes cannot be dropped.
+
+```
+$ lake build StrongWormaldFamily        # builds StrongWormald.lean first (about 8 min); the family's own files take about a minute
+'StrongWormald.infinite_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongWormald.Family.inflate_no_sw' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**Status.** The Lean proof is machine-checked. The written proof, and the match between the Lean statements and the written ones, were checked with AI tools and have not yet been read by a mathematician. Every graph in the family has bridges; whether a connected cubic graph of order 2 (mod 4) without bridges can fail to have a Strong Wormald colouring is open (notes in [StrongWormald/PROGRESS.md](StrongWormald/PROGRESS.md)). No priority is claimed; if you know of earlier work, please open an issue.
 
 ## Result 6: an explicit Hamilton cycle in a bicirculant
 
@@ -122,9 +140,11 @@ Each Lean file ends with `#print axioms` for its main theorem. Output of a full 
 'WOWII281.not_conjecture281' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WOWII302.not_conj302' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StrongWormald.not_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongWormald.infinite_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongWormald.Family.inflate_no_sw' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bicirculant.B15015_isHamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bicirculant.isHamiltonian_of_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (2792 jobs).
+Build completed successfully (2823 jobs).
 ```
 
  The Graffiti results also have pure-Python brute-force checkers in `scripts/`, written independently of the Lean proofs:

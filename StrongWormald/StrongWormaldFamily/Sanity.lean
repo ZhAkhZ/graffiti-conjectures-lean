@@ -41,7 +41,7 @@ theorem deg_eq (H : SimpleGraph (Fin 6)) [DecidableRel H.Adj] (v : Fin 6) :
   ext u
   simp [mem_neighborSet]
 
-/-- sanity of the host graph: cubic, connected order 6 -/
+/-- sanity of the host graph: every vertex has degree 3 -/
 theorem K33_cubic : ∀ v, deg K33 v = 3 := by
   intro v; rw [deg_eq]; revert v; decide
 

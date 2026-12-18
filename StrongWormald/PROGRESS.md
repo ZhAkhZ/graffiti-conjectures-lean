@@ -1,6 +1,6 @@
 # Strong Wormald colourings: progress
 
-Branch `strong-wormald-family`, local only. Labels: LEAN (checked by Lean), PROVED (hand proof), COMPUTED (with range), CONJECTURED.
+Labels: LEAN (checked by Lean), PROVED (hand proof), COMPUTED (with range), CONJECTURED.
 
 ## Results
 
@@ -34,8 +34,8 @@ Branch `strong-wormald-family`, local only. Labels: LEAN (checked by Lean), PROV
    - The checkers found seven places where PROOF.md skipped a true step, and symbols with two meanings. PROOF.md is
      revised: the steps are written out, Lemma 3 states which colour is ahead, and T, L, w are no longer reused.
      A seventh checker re-read the revised text (no error; four wording points, applied afterwards).
-   - Still to fix (Lean comments only; changing them means a rebuild): `StrongWormald.lean` line 11 puts "(connected)"
-     inside a quotation of Problem 3.12; `Sanity.lean` line 44 says "cubic, connected" but only cubic is proved.
+   - Two wrong Lean comments found by the checkers are corrected (19 Dec 2026): `StrongWormald.lean` had "(connected)"
+     inside a quotation of Problem 3.12, and `Sanity.lean` said "cubic, connected" where only cubic is proved.
 7. LEAN (18 Dec 2026). Lemmas 1 to 4 of PROOF.md are formalised without enumerating colourings:
    `StrongWormaldFamily/Components.lean` (components of a coloured graph, and the lemma that one more edge inside a
    colour merges two components or changes nothing) and `StrongWormaldFamily/BlockSpec.lean` (`lemma1`, `lemma2`,
@@ -74,7 +74,7 @@ Branch `strong-wormald-family`, local only. Labels: LEAN (checked by Lean), PROV
 
 ## Goal C: are bridges essential? (open)
 
-Working files: E:/ProjectsPS/Math/work/P06/bridgeless (not in the repository). Nothing below is in Lean.
+The working files for this part are not in the repository. Nothing below is in Lean.
 
 - PROVED by hand: an SWC exists if and only if V = W u B with G[W], G[B] isomorphic linear forests, where the graph of W-B edges has exactly one tree
   component and all its other components have exactly one cycle. xy can then be any edge of the tree.
@@ -99,7 +99,7 @@ Working files: E:/ProjectsPS/Math/work/P06/bridgeless (not in the repository). N
   In plain words: if a network splits into small blocks by cutting three wires at a time, each block can be shrunk to a dot without losing anything, apart from two tiny blocks that need separate care.
   The finite check behind it (orders 4 to 10, 73728 cases at order 10) was repeated with a program written from scratch, with the same result. Order 12 (4063232 cases) also passes, so 10 can be replaced by 12; at order 12 only one program has run the full check. This does not yet extend the statement about gadgets
   with two exits, which also needs the second half of the conjecture.
-- COMPUTED: every bridgeless cubic graph of order 6, 10, 14 or 18 has an SWC. The smallest numbers of SWCs are 36, 144, 120 and 576.
+- COMPUTED: every connected bridgeless cubic graph of order 6, 10, 14 or 18 has an SWC (3K3,3 is bridgeless, disconnected, and has none). The smallest numbers of SWCs are 36, 144, 120 and 576.
 - HEURISTIC: a guided (not exhaustive) search at order 22 met no graph with fewer than 5664 SWCs.
 - COMPUTED: 17 graphs made from K3,3 by inserting K's into its edges (orders 18, 30, 42) all have an SWC. Seven of them, those with an even number of K's in each edge, have no plain
   colouring; for these the free edge xy repairs the problem. (An earlier version of this file wrongly said that all 17 have no plain colouring.)
@@ -117,4 +117,4 @@ there. So we found no bridgeless counterexample, but we also have no proof that 
 ## Next steps
 
 1. Goal C: try to remove the limit of 16 vertices in the two-exit result.
-2. With approval: add the family to the note and README, credit the papers above, push.
+2. The family is in the README (19 Dec 2026). A second version of the note is written and not yet published. Not yet read by a mathematician.
