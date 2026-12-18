@@ -1,8 +1,10 @@
 # An infinite family of connected cubic graphs of order 2 (mod 4) with no Strong Wormald colouring
 
-Status: hand proof. The theorem is also checked in Lean (`../StrongWormaldFamily.lean`), for trees with at least one node;
-the Lean proof replaces the induction by a count and checks Lemmas 3 and 4 over all 2048 colourings of the block, so Lean
-certifies the theorem and not the hand arguments below.
+Status: hand proof. The theorem is also checked in Lean (`../StrongWormaldFamily.lean`), for trees with at least one node.
+Lemmas 1 to 4 have formal versions in Lean (`../StrongWormaldFamily/BlockSpec.lean`), proved by following the arguments
+of section 2 and not by trying all colourings of the block; section 4 says which Lean theorem is which lemma and where
+the two arguments are arranged differently. For section 3 the Lean proof replaces the induction by a count.
+Lean certifies its own statements. That they say the same as the text below was compared by AI tools, not by a person.
 On 18 Dec 2026 six AI checkers went through the previous version of this text and found no error. The steps they found
 missing are now written out, and a seventh checker re-read the revised text and found no error
 (its four wording suggestions were applied afterwards).
@@ -198,3 +200,41 @@ contribution is still +1 or -1. Hence the total is 4(w - b), or differs from it 
 value. But it must be 0. Contradiction. []
 
 For t = 1 this is a proof for G34 without computer enumeration: the colour of the centre is ahead by 4 or by 2.
+
+## 4. The Lean version of section 2
+
+Files: `../StrongWormaldFamily/Components.lean` (general lemmas about components of a coloured graph) and
+`../StrongWormaldFamily/BlockSpec.lean` (the block). No colouring is enumerated. An earlier version checked the two
+facts used in section 3 over all 2048 colourings of the block; that check is no longer part of the proof.
+
+| Here | Lean |
+|---|---|
+| "S is a component with n vertices" | `Comp K S n`; obtained from `comp_single`, `comp_star` or `comp_class` |
+| number of odd components of a colour | `oddOn` |
+| a link inside one colour merges two components, or changes nothing | `odd_mono_add` |
+| Lemma 1, cases (a), (b), (c) | `lemma1`, with `CaseA`, `CaseB`, `CaseC` |
+| Lemma 1, the numbers 5, 4, 4 of edges | `lemma1_edges` |
+| Lemma 2, cases (I), (II) | `lemma2`, with `CaseI`, `CaseII` |
+| Lemma 2, the numbers 3, 4 of edges | `lemma2_edges` |
+| Lemma 3, including its last sentence | `lemma3`; the form used in section 3 is `block_surplus` |
+| Lemma 4 | `block_plain`; the count of s is `picks_L` and `s_eq` |
+
+Where the Lean argument differs from the text:
+
+1. The Lean hypotheses on the colouring of a block (`BlockOK`) are: every vertex other than the root has a neighbour of
+   the other colour; no 4-cycle in one colour; no K_{2,3} as in (4). The first replaces "at most two neighbours of its
+   own colour" from (3); for a vertex of degree 3 in the block the two say the same.
+2. `BlockOK` does not say that there is no longer cycle in one colour. So in Lemma 3 the sentence "they are distinct, as
+   otherwise the link would close a monochromatic cycle" is not used. The Lean merge lemma covers both possibilities:
+   if the two ends of a link are already in one component, nothing changes.
+3. The Lean statements are about the block alone. The first sentence of Lemma 3 (the edge from the root to the outside
+   joins different colours, so components stay inside Q) is not needed there; section 3 of the Lean proof
+   (`Tree.lean`) takes care of it. For the same reason the last sentence of Lemma 2 (II) is stated only for q = 8
+   and q = 10.
+4. In Lemma 2 the Lean proof first shows that 8, 9, 10 do not all have one colour, and then splits into (I) and (II).
+5. In Lemma 1 the Lean proof counts the 9 pairs between L1 and L2 that have different colours and then removes the
+   pair 03. `lemma1_edges` records only what Lemma 4 uses: either there are 5 such edges and 0, 3 agree, or there are 4.
+6. In Lemma 3, "colour A loses at most 2" is proved from "A starts with at most 3 odd components" and "a count is
+   never negative".
+7. A few small case splits are explicit in Lean and implicit here, for example which of 0, 3 is the single vertex in
+   case (a).

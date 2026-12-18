@@ -6,7 +6,8 @@ Branch `strong-wormald-family`, local only. Labels: LEAN (checked by Lean), PROV
 
 0. LEAN (18 Dec 2026). `StrongWormald.infinite_family`: for every k there is a connected cubic graph of order 34 + 24k with no Strong Wormald
    colouring. `StrongWormald.Family.inflate_no_sw`: the general theorem for trees with w != b. Axioms: propext, Classical.choice,
-   Quot.sound. This settles goal A and covers goal B (Lemmas 3 and 4 are by hand in PROOF.md, by a 2048-case kernel check in Lean).
+   Quot.sound. This settles goal A and covers goal B (Lemmas 1 to 4 are by hand in PROOF.md and, since 18 Dec 2026, by the
+   same arguments in Lean; see result 7).
 
 1. PROVED by hand (family/PROOF.md; checked by an independent AI reviewer, not by a human expert); its conclusion is in Lean. Goal B.
    In a copy of the 11-vertex block that does not involve xy ("plain"), the bridge is the only edge of its colour at the root, and the bridge's colour has exactly one more
@@ -35,6 +36,20 @@ Branch `strong-wormald-family`, local only. Labels: LEAN (checked by Lean), PROV
      A seventh checker re-read the revised text (no error; four wording points, applied afterwards).
    - Still to fix (Lean comments only; changing them means a rebuild): `StrongWormald.lean` line 11 puts "(connected)"
      inside a quotation of Problem 3.12; `Sanity.lean` line 44 says "cubic, connected" but only cubic is proved.
+7. LEAN (18 Dec 2026). Lemmas 1 to 4 of PROOF.md are formalised without enumerating colourings:
+   `StrongWormaldFamily/Components.lean` (components of a coloured graph, and the lemma that one more edge inside a
+   colour merges two components or changes nothing) and `StrongWormaldFamily/BlockSpec.lean` (`lemma1`, `lemma2`,
+   `lemma3`, `block_surplus`, `block_plain`). The check of all 2048 colourings of the block is removed; the statements
+   of `block_surplus` and `block_plain` are unchanged, and so is the rest of the proof. Axioms as before.
+   - How it was done: three AI agents tried three designs (merging only; explicit components only; explicit components
+     inside the two halves and merging for the two links). All three compiled. The first was rejected because it
+     evaluated 22 concrete namings of the vertices; the second found that explicit components for the whole block
+     need about 48 cases and switched to merging for the links. The third design was kept and reworked for reading.
+   - An independent AI auditor read the final file for hidden enumeration and compared the statements with PROOF.md:
+     no enumeration of colourings, no use of the old check, statements match; its minor points (two comments, one
+     overstated header) are fixed. PROOF.md section 4 lists where the Lean argument is arranged differently.
+   - Not done: no mathematician has compared the Lean statements with the text. The old check is in the git history
+     (commit bc0e94b and earlier) and can serve as a second, independent proof of the same two statements.
 
 ## Comparison with earlier work (papers opened)
 

@@ -61,5 +61,7 @@ So the colouring is impossible. If the number of joining dots is odd, white and 
 
 ## What Lean checks
 
-Lean checks every step from the definition to the final sentence. The two block facts of step 3 are checked by going through all 2048 ways to paint the 11 dots
-(in PROOF.md they are done by hand). The proof uses only Lean's three standard axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Lean checks every step from the definition to the final sentence. The two block facts of step 3 are proved the way PROOF.md proves them:
+first describe the chains inside each half of the block, then add the two joining lines and see which chains merge, then count who points at which line.
+No list of paintings is tried one by one. (An earlier version went through all 2048 ways to paint the 11 dots; that check is no longer part of the proof.)
+The proof uses only Lean's three standard axioms: `propext`, `Classical.choice`, `Quot.sound`.
